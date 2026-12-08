@@ -203,8 +203,8 @@ class SuperADD:
 
         self.prototype_embeddings = {}
         for layer in self.layers:
-            embeddings = prototype_embeddings[layer]
-            embeddings = np.concatenate(embeddings, axis=0).astype(np.float32)
+            embeddings = prototype_embeddings.pop(layer)
+            embeddings = np.concatenate(embeddings, axis=0).astype(np.float32, copy=False)
             embeddings = subsampling_distance_based_fast(embeddings, self.max_database_size, self.device,
                                                          iterations=100, normalize=False, knn_neighbors=100)
             self.prototype_embeddings[layer] = torch.as_tensor(embeddings).to(self.device)

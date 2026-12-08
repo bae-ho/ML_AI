@@ -41,7 +41,10 @@ def get_result_anomaly_images_thresholded_path(category: str, split: str):
     return result_dir
 
 def get_config_path():
-    return get_root() / 'config.json'
+    # under-the-spotlight: SUPERADD_CONFIG selects a config (e.g. ../configs/*.json); default is upstream config.json.
+    # Relative directories inside the config are still resolved against get_root() (= superadd/).
+    env = os.environ.get('SUPERADD_CONFIG')
+    return Path(env) if env else get_root() / 'config.json'
 
 def get_dataset_path(dataset_name: str):
     return get_dir('datasets_dir') / dataset_name
@@ -52,7 +55,7 @@ def get_submission_path():
     return get_dir('submissions_dir') / filename
 
 def get_root_config():
-    filepath = get_root() / 'config.json'
+    filepath = get_config_path()
     return json.load(open(filepath, 'r'))
 
 def get_result_csv_path(name: str):
