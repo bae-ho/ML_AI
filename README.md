@@ -1,0 +1,113 @@
+# Under the Spotlight
+
+**국소 조명 변화에서 메모리 뱅크 이상탐지기(SuperADD)의 오탐지 진단과 감소**
+— 대학원 「기계학습과 인공지능」 텀프로젝트 (데이터: MVTec AD 2)
+
+## 출처와 라이선스
+
+- 기준 모델 코드: **[LukasRoom/SuperADD](https://github.com/LukasRoom/SuperADD) @ `44cf251`**
+  ([arXiv:2605.14808](https://arxiv.org/abs/2605.14808)). `superadd/`에 원본을 그대로 넣었다. 첫 커밋은 수정 없는 원본이다.
+  이후 바꾼 내용은 아래 [원본 대비 변경 사항](#원본-대비-변경-사항)에 정리했다.
+- SuperADD는 [SuperAD](https://github.com/Summerdayhurricane/SuperAD)(Zhang et al.)를 바탕으로 만들어졌다. Built with DINOv3.
+- **라이선스: CC BY-NC 4.0** (Creative Commons Attribution-NonCommercial 4.0 International).
+  원본 [`LICENSE`](LICENSE)를 수정하지 않고 저장소 루트와 [`superadd/LICENSE`](superadd/LICENSE)에 두었다.
+  비상업적 용도로만 쓸 수 있다. 원본 [`NOTICE`](superadd/NOTICE)와 [`third_party_licenses/`](superadd/third_party_licenses/)도 그대로 유지했다.
+- DINOv3 가중치에는 Meta의 별도 DINOv3 라이선스가 적용되며(원본 `NOTICE` 참고), 이 저장소에는 포함하지 않는다.
+
+## 폴더 구조
+
+```
+superadd/    원본 SuperADD 코드와 재현용 수정 (아래 표)
+configs/     재현 설정 (bad-only / 정상 이미지 포함)
+eval/        새 평가 코드 (고정 검출률 오탐지율, 조명별 AUROC, 부트스트랩 CI; 2단계)
+scripts/     실행 스크립트
+results/     작은 표(csv/md)와 실행 로그만
+```
+
+## 원본 대비 변경 사항
+
+| 파일 | 변경 | 이유 |
+|---|---|---|
+| `superadd/tracks/industrial/src/industrial/model.py` | `dict.pop` + `astype(np.float32, copy=False)` | walnuts 학습 시 RAM 부족(OOM) 해결 |
+| `superadd/utils/industrial/paths.py` | 환경변수 `SUPERADD_CONFIG`로 설정 파일 선택 | `configs/`의 설정을 쓰기 위해. 변수가 없으면 원본처럼 `superadd/config.json`을 사용 |
+| `configs/*.json` (신규) | 원본 `config.json`에서 `test_split`, `results_dir`, `evaluate_good_images`만 변경 | 재현 설정 |
+
+**OOM 패치는 결과 수치에 영향을 주지 않는다.** 메모리 복사만 줄일 뿐 같은 float32 값으로 같은 연산을 한다.
+실제로 walnuts만 패치 후 재학습했고(나머지 7개는 원본 코드로 학습), 8개 범주 모두 논문 Table 1의 수치와 일치했다.
+
+## 설치
+
+재현에 쓴 환경: Ubuntu, RTX 4090, Python 3.11, PyTorch 2.11.0 + CUDA 12.8 wheel.
+
+```bash
+# (권장) 재현에 실제로 쓴 conda 환경
+conda env create -f environment.yml
+conda activate spotlight
+pip install -e superadd/utils -e superadd/tracks/industrial
+
+# (대안) 원본의 uv export 목록으로 pip 설치
+pip install -r requirements-lock.txt
+```
+
+원본 방식(`cd superadd && uv sync --all-packages`)도 그대로 쓸 수 있다.
+
+## 데이터와 가중치
+
+1. **MVTec AD 2**: <https://www.mvtec.com/company/research/datasets/mvtec-ad-2> 에서 받는다(약 31 GB).
+   `superadd/data/mvtec_ad_2/`에 두거나 심볼릭 링크를 건다.
+   ```bash
+   ln -s /path/to/mvtec_ad_2 superadd/data/mvtec_ad_2
+   ```
+   다른 곳에 둘 경우 `configs/*.json`의 `datasets_dir`를 절대경로로 바꾼다.
+   설정 안의 상대경로는 `superadd/` 기준으로 해석된다.
+2. **DINOv3 ViT-H+/16** (`dinov3_vith16plus_pretrain_lvd1689m-*.pth`, 3.2 GB):
+   [Meta 공식 페이지](https://ai.meta.com/resources/models-and-libraries/dinov3-downloads/)에서 받아 `superadd/weights/`에 둔다(`dino_weights_dir`).
+
+데이터셋, 가중치, 메모리 뱅크(`superadd/models/*.npz`, 범주당 2 GB)는 `.gitignore`로 제외되어 있다.
+
+## 기준선 재현
+
+```bash
+CUDA_VISIBLE_DEVICES=0 scripts/train.sh   # 8개 범주 메모리 뱅크 생성 → superadd/models/
+
+# (A) 논문 재현: bad-only
+CUDA_VISIBLE_DEVICES=0 scripts/test.sh configs/superadd_test_public_badonly.json
+# (B) 정상 이미지 포함
+CUDA_VISIBLE_DEVICES=0 scripts/test.sh configs/superadd_test_public_withgood.json
+```
+
+### 두 설정의 차이 (중요)
+
+- **논문 재현(AUROC₀.₀₅ 83.93 / SegF1 62.61)은 bad-only 설정**(`evaluate_good_images: false`)으로 나온 수치다.
+  결함 이미지만 평가에 넣는 원본 기본 동작이며, 논문 Table 1과 같은 조건이다.
+- **교수님 요구 지표(고정 검출률에서의 오탐지율, 이미지 단위 AUROC)를 계산하려면 정상 이미지를 포함한 설정**(`evaluate_good_images: true`)이 필요하다.
+  오탐지율은 정상 이미지에서만 정의되고, 이미지 단위 AUROC에는 정상/결함 이미지가 모두 있어야 하기 때문이다.
+  bad-only 설정은 정상 이미지(test_public 379장)를 아예 추론하지 않는다.
+- 원본 `test.py`가 출력하는 AU와 F1은 둘 다 **픽셀 단위** 지표다(AU = 픽셀 partial AUROC, `max_fpr=0.05`; F1 = 이진화 맵의 픽셀 F1).
+  이미지 단위 지표는 `eval/`에서 따로 계산한다(2단계).
+- 원본 `test.py`는 예측 맵을 파일 이름만으로 저장하므로, 정상 이미지 포함 설정에서는 정상 맵이 이름이 같은 결함 맵에 덮어쓰인다(예: `good/000_regular` → `bad/000_regular`).
+  이미지별 점수는 이 출력 파일 대신 good/bad를 나눠 저장한 맵에서 구해야 한다(2단계에서 처리).
+
+### 결과 (test_public, RTX 4090)
+
+| 범주 | (A) bad-only AUROC₀.₀₅ | (A) SegF1 | (B) +정상 AUROC₀.₀₅ | (B) SegF1 |
+|---|---:|---:|---:|---:|
+| can | 51.61 | 0.00 | 51.44 | 0.00 |
+| fabric | 84.20 | 93.74 | 85.96 | 93.71 |
+| fruit_jelly | 81.19 | 54.68 | 81.67 | 54.67 |
+| rice | 96.11 | 73.31 | 96.19 | 73.28 |
+| sheet_metal | 93.18 | 59.54 | 93.99 | 59.54 |
+| vial | 82.59 | 64.77 | 84.09 | 64.49 |
+| wallplugs | 92.53 | 79.16 | 92.00 | 64.96 |
+| walnuts | 90.03 | 75.69 | 90.92 | 75.05 |
+| **평균** | **83.93** | **62.61** | **84.53** | **60.71** |
+
+(A)의 평균과 범주별 수치는 논문 Table 1과 일치한다. 원본 CSV는 [`results/superadd_test_public_badonly.csv`](results/superadd_test_public_badonly.csv)와 [`results/superadd_test_public_withgood.csv`](results/superadd_test_public_withgood.csv)에, 실행 로그는 [`results/logs/`](results/logs/)에 있다.
+로그에서 `test_private` 처리가 중간에 끊긴 것은 의도한 것이다. private 분할은 정답이 공개되지 않아 실행하지 않았다.
+
+## 평가 규칙
+
+- **`test_public`은 보고용으로만 사용하고, 튜닝(임계값, 하이퍼파라미터, 방법 선택)에는 쓰지 않는다.**
+- 오탐지를 줄이는 방법의 설계와 튜닝은 `train`과 `validation`(정상 이미지만 있음) 분할 안에서 한다.
+- 고정 검출률 오탐지율에서 임계값은 평가 지표를 정의하는 절차의 일부다(결함 이미지 점수로 recall을 맞추고 같은 임계값을 정상 이미지에 적용). 모델 튜닝에는 쓰지 않는다.
+- `test_private` / `test_private_mixed`는 정답이 공개되지 않아 사용하지 않는다.

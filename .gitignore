@@ -1,0 +1,60 @@
+# ---- Dataset (MVTec AD 2, ~31 GB) ----
+data/
+mvtec_ad_2/
+superadd/data/*
+!superadd/data/.gitkeep
+
+# ---- Model weights / memory banks ----
+*.pth
+*.pt
+*.ckpt
+*.safetensors
+*.onnx
+*.bin
+*.npz
+*.npy
+*.h5
+superadd/weights/*
+!superadd/weights/.gitkeep
+superadd/models/*
+!superadd/models/.gitkeep
+
+# ---- Large outputs (anomaly maps, predictions, submissions) ----
+superadd/outputs/
+superadd/submissions/
+outputs/
+maps/
+*.tiff
+*.tif
+*.tar.gz
+*.zip
+
+# results/ keeps only small tables (csv/md) and run logs
+results/*
+!results/*.csv
+!results/*.md
+!results/logs/
+results/logs/*
+!results/logs/*.log
+
+# ---- Python environments / caches ----
+.venv/
+venv/
+env/
+.conda/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.ipynb_checkpoints/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.cache/
+
+# ---- Editors / OS ----
+.idea/
+.vscode/
+.DS_Store
+
+# ---- Logs outside results/logs ----
+/*.log
