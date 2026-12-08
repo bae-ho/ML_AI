@@ -105,6 +105,30 @@ CUDA_VISIBLE_DEVICES=0 scripts/test.sh configs/superadd_test_public_withgood.jso
 (A)의 평균과 범주별 수치는 논문 Table 1과 일치한다. 원본 CSV는 [`results/superadd_test_public_badonly.csv`](results/superadd_test_public_badonly.csv)와 [`results/superadd_test_public_withgood.csv`](results/superadd_test_public_withgood.csv)에, 실행 로그는 [`results/logs/`](results/logs/)에 있다.
 로그에서 `test_private` 처리가 중간에 끊긴 것은 의도한 것이다. private 분할은 정답이 공개되지 않아 실행하지 않았다.
 
+## 조명 조건별 이미지 단위 평가 (`eval/`)
+
+```bash
+# 1) good/bad 를 분리한 anomaly map 추출 (원본 test.py 는 good 맵을 덮어쓰므로 별도 스크립트 사용)
+SUPERADD_CONFIG=configs/superadd_test_public_withgood.json \
+    python scripts/extract_superadd.py --out superadd/outputs/maps_split
+# 2) 이미지 점수 = anomaly map 최댓값 (정규화 없음) → results/superadd_image_scores.csv
+python -m eval.image_scores superadd/outputs/maps_split results/superadd_image_scores.csv
+# 3) 기준선 표 → results/baseline_table.csv / .md
+python -m eval.baseline_table            # --boot 2000 --seed 20261208 (기본값)
+# (참고) 조명 변화의 공간 불균일도 → results/lighting_nonuniformity.csv
+python scripts/lighting_nonuniformity.py superadd/data/mvtec_ad_2 results/lighting_nonuniformity.csv
+```
+
+- **FPR@R90/R95**: 범주마다 그 범주의 불량 이미지 전체(모든 조명)에서 recall 0.90/0.95가 되는 임계값을 하나 정한다. 같은 임계값을 모든 조명 조건의 정상 이미지에 적용한다.
+- **AUROC**: 같은 조건(또는 그룹)에 속한 정상/불량 이미지로 계산하는 이미지 단위 AUROC.
+- 지표는 범주별로 계산하고, 전체 수치는 범주별 값의 macro 평균이다. **주 수치는 8개 범주 macro(vial 포함)** 이고, vial 제외 7개 범주 macro는 참고용이다. vial은 별도 행으로도 보고한다.
+- **95% CI**: 퍼센타일 부트스트랩(B=2000, 시드 고정). 단일 조명 칸은 이미지 단위로 재표집한다. 조명 그룹, 전체 조명, 조명 간 차이는 scene 단위(클러스터)로 재표집한다. 같은 scene이 여러 조명으로 촬영되어 있기 때문이다.
+- **조명 그룹**:
+  - 전역 노출 = overexposed + underexposed (노출 시간만 변경)
+  - 국소 조명(spotlight) = shift_1~4 (추가 광원). sheet_metal의 shift는 스포트라이트가 아니라 두 번째 링 조명이라 표에 †로 표시하고, sheet_metal을 뺀 행을 따로 둔다.
+  - 근거: MVTec AD 2 논문 Sec. III-C/E, Table VI
+- `results/lighting_nonuniformity.csv`: 같은 scene의 regular 이미지 대비 밝기 비율이 공간적으로 얼마나 고르지 않은지(`ratio_cv`)를 이미지마다 측정한 값.
+
 ## 평가 규칙
 
 - **`test_public`은 보고용으로만 사용하고, 튜닝(임계값, 하이퍼파라미터, 방법 선택)에는 쓰지 않는다.**
