@@ -121,13 +121,24 @@ python scripts/lighting_nonuniformity.py superadd/data/mvtec_ad_2 results/lighti
 
 - **FPR@R90/R95**: 범주마다 그 범주의 불량 이미지 전체(모든 조명)에서 recall 0.90/0.95가 되는 임계값을 하나 정한다. 같은 임계값을 모든 조명 조건의 정상 이미지에 적용한다.
 - **AUROC**: 같은 조건(또는 그룹)에 속한 정상/불량 이미지로 계산하는 이미지 단위 AUROC.
-- 지표는 범주별로 계산하고, 전체 수치는 범주별 값의 macro 평균이다. **주 수치는 8개 범주 macro(vial 포함)** 이고, vial 제외 7개 범주 macro는 참고용이다. vial은 별도 행으로도 보고한다.
+- **주 지표는 FPR@R95**, 보조 지표는 FPR@R90과 AUROC.
+- 지표는 범주별로 계산하고, 전체 수치는 범주별 값의 macro 평균이다. **주 수치는 vial을 뺀 7개 범주 macro**이며, 조명 그룹 간 비교(Δ) 표도 7개 범주 기준이다. vial은 별도 행으로 보고하고, 8개 범주 macro는 부록에 둔다.
+- can은 regular 조명에서도 FPR@R95 83.3%, AUROC 60.8%(픽셀 SegF1 0.00)로 기준선이 조명과 무관하게 거의 동작하지 않는다. 그래서 can을 뺀 국소 조명 그룹 행을 참고로 함께 둔다.
 - **95% CI**: 퍼센타일 부트스트랩(B=2000, 시드 고정). 단일 조명 칸은 이미지 단위로 재표집한다. 조명 그룹, 전체 조명, 조명 간 차이는 scene 단위(클러스터)로 재표집한다. 같은 scene이 여러 조명으로 촬영되어 있기 때문이다.
 - **조명 그룹**:
   - 전역 노출 = overexposed + underexposed (노출 시간만 변경)
   - 국소 조명(spotlight) = shift_1~4 (추가 광원). sheet_metal의 shift는 스포트라이트가 아니라 두 번째 링 조명이라 표에 †로 표시하고, sheet_metal을 뺀 행을 따로 둔다.
   - 근거: MVTec AD 2 논문 Sec. III-C/E, Table VI
 - `results/lighting_nonuniformity.csv`: 같은 scene의 regular 이미지 대비 밝기 비율이 공간적으로 얼마나 고르지 않은지(`ratio_cv`)를 이미지마다 측정한 값.
+
+### 기준선 결과 요약 (7개 범주 macro, [results/baseline_table.md](results/baseline_table.md))
+
+| 비교 | ΔFPR@R95 (%p) | ΔAUROC (%p) |
+|---|---:|---:|
+| 국소 조명 − regular | +15.3 [+5.6, +28.3] | −3.4 [−8.5, +1.8] |
+| 전역 노출 − regular | +5.7 [−4.4, +13.1] | −2.3 [−5.2, +0.4] |
+
+AUROC는 유지, FPR만 증가 → C 먼저
 
 ## 평가 규칙
 

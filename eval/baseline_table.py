@@ -36,13 +36,16 @@ CONDITIONS.update({
     'global_exposure': (['overexposed', 'underexposed'], set()),
     'spotlight': (SHIFTS, set()),
     'spotlight_excl_sheet_metal': (SHIFTS, {'sheet_metal'}),
+    'spotlight_excl_can': (SHIFTS, {'can'}),  # reference: can fails even under regular lighting
     'all_lighting': (SINGLE, set()),
 })
-DELTAS = [('spotlight', 'regular'), ('spotlight_excl_sheet_metal', 'regular'),
+DELTAS = [('spotlight', 'regular'), ('spotlight_excl_sheet_metal', 'regular'), ('spotlight_excl_can', 'regular'),
           ('global_exposure', 'regular'), ('spotlight', 'global_exposure')]
-RECALLS = {'fpr_r90': 0.90, 'fpr_r95': 0.95}
+RECALLS = {'fpr_r95': 0.95, 'fpr_r90': 0.90}  # FPR@R95 is the primary metric; FPR@R90 and AUROC secondary
 METRICS = list(RECALLS) + ['auroc']
-SCOPES = {'macro_all': CATEGORIES, 'macro_excl_vial': [c for c in CATEGORIES if c != 'vial']}
+# macro_excl_vial = main figure (vial reported as its own row); macro_all = appendix
+SCOPES = {'macro_excl_vial': [c for c in CATEGORIES if c != 'vial'], 'macro_all': CATEGORIES}
+REPORT = {'macro_excl_vial': 'main', 'macro_all': 'appendix'}
 ROOT = Path(__file__).resolve().parent.parent
 
 
@@ -125,7 +128,7 @@ def main():
     rows = []
 
     def add_row(scope, cond, cats, pt_vals, boot_vals, n_good, n_bad, kind='condition'):
-        row = dict(kind=kind, scope=scope, condition=cond, n_categories=len(cats), categories=' '.join(cats),
+        row = dict(kind=kind, report=REPORT.get(scope, 'category'), scope=scope, condition=cond, n_categories=len(cats), categories=' '.join(cats),
                    n_good=n_good, n_bad=n_bad, ci_unit=ci_unit(cond) if kind == 'condition' else 'scene')
         for m in METRICS:
             lo, hi = ci(boot_vals[m])
@@ -175,7 +178,8 @@ def main():
 
 # ---------------------------------------------------------------- markdown
 LABEL = {'global_exposure': '전역 노출 그룹 (over+under)', 'spotlight': '국소 조명 그룹 (shift_*)',
-         'spotlight_excl_sheet_metal': '국소 조명 그룹, sheet_metal 제외', 'all_lighting': '전체 조명'}
+         'spotlight_excl_sheet_metal': '국소 조명 그룹, sheet_metal 제외',
+         'spotlight_excl_can': '(참고) 국소 조명 그룹, can 제외 ‡', 'all_lighting': '전체 조명'}
 
 
 def fmt(row, m, signed=False):
@@ -186,7 +190,7 @@ def fmt(row, m, signed=False):
 
 def cond_label(row):
     label = LABEL.get(row.condition, row.condition)
-    if 'sheet_metal' in row.categories.split() and row.condition in SHIFTS + ['spotlight', 'all_lighting']:
+    if 'sheet_metal' in row.categories.split() and row.condition in SHIFTS + ['spotlight', 'spotlight_excl_can', 'all_lighting']:
         label += ' †'
     return label
 
@@ -194,33 +198,48 @@ def cond_label(row):
 def section(table, scope, kind='condition'):
     t = table[(table.scope == scope) & (table.kind == kind)]
     signed = kind == 'delta'
-    head = '| 조건 | 범주 수 | n 정상/불량 | FPR@R90 (%) | FPR@R95 (%) | AUROC (%) | CI 단위 |\n|---|---:|---:|---:|---:|---:|---|\n'
     if signed:
-        head = '| 비교 | 범주 수 | n 정상/불량 (앞 조건) | ΔFPR@R90 (%p) | ΔFPR@R95 (%p) | ΔAUROC (%p) | CI 단위 |\n|---|---:|---:|---:|---:|---:|---|\n'
+        head = ('| 비교 | 범주 수 | n 정상/불량 (앞 조건) | **ΔFPR@R95 (%p)** | ΔFPR@R90 (%p) | ΔAUROC (%p) | CI 단위 |\n'
+                '|---|---:|---:|---:|---:|---:|---|\n')
+    else:
+        head = ('| 조건 | 범주 수 | n 정상/불량 | **FPR@R95 (%)** | FPR@R90 (%) | AUROC (%) | CI 단위 |\n'
+                '|---|---:|---:|---:|---:|---:|---|\n')
     body = ''.join(
         f"| {cond_label(r) if not signed else r.condition} | {r.n_categories} | {r.n_good}/{r.n_bad} | "
-        f"{fmt(r, 'fpr_r90', signed)} | {fmt(r, 'fpr_r95', signed)} | {fmt(r, 'auroc', signed)} | {r.ci_unit} |\n"
+        f"**{fmt(r, 'fpr_r95', signed)}** | {fmt(r, 'fpr_r90', signed)} | {fmt(r, 'auroc', signed)} | {r.ci_unit} |\n"
         for r in t.itertuples())
     return head + body
+
+
+def can_note(table):
+    r = table[(table.scope == 'can') & (table.condition == 'regular') & (table.kind == 'condition')].iloc[0]
+    return (f'‡ can: regular 조명에서도 FPR@R95 {r.fpr_r95 * 100:.1f}%, AUROC {r.auroc * 100:.1f}%로 기준선이 '
+            '조명과 무관하게 거의 동작하지 않는다(원본 픽셀 SegF1도 0.00). can이 macro 수치를 끌어올리므로 '
+            '"can 제외 국소 조명 그룹"을 참고 행으로 함께 보고한다.\n')
 
 
 def to_markdown(table, args):
     md = ['# SuperADD 기준선: 조명 조건별 이미지 단위 지표 (MVTec AD 2 test_public)\n',
           f'이미지 점수 = 원래 anomaly map 최댓값(정규화 없음). 값은 % 단위, 괄호는 95% 부트스트랩 CI '
-          f'(B={args.boot}, seed={args.seed}). FPR@R90/R95 = 범주마다 불량 이미지 전체에서 recall 0.90/0.95가 되는 '
-          '임계값을 하나 정하고, 그 임계값을 각 조건의 정상 이미지에 적용한 오탐지율. 전체 수치는 범주별 값의 macro 평균. '
+          f'(B={args.boot}, seed={args.seed}). **주 지표 FPR@R95**, 보조 지표 FPR@R90·AUROC. '
+          'FPR@R95/R90 = 범주마다 불량 이미지 전체에서 recall 0.95/0.90이 되는 임계값을 하나 정하고, '
+          '그 임계값을 각 조건의 정상 이미지에 적용한 오탐지율. 전체 수치는 범주별 값의 macro 평균이며, '
+          '**주 수치는 vial을 뺀 7개 범주 macro**(vial은 별도 행, 8개 범주 macro는 부록). '
           'CI 단위: image = (범주, 조명, 라벨) 안에서 이미지 재표집, scene = (범주, 라벨) 안에서 scene 재표집. '
           '† sheet_metal의 shift는 스포트라이트가 아니라 두 번째 링 조명.\n',
-          '## 주 수치: 8개 범주 macro (vial 포함)\n', section(table, 'macro_all'),
-          '\n## 참고: vial 제외 (7개 범주 macro)\n', section(table, 'macro_excl_vial'),
+          can_note(table),
+          '## 주 수치: 7개 범주 macro (vial 제외)\n', section(table, 'macro_excl_vial'),
           '\n## vial (별도 행)\n', section(table, 'vial'),
-          '\n## 조명 간 비교 (scene 부트스트랩)\n', '### 주 수치: 8개 범주 macro\n', section(table, 'macro_all', 'delta'),
-          '\n### 참고: vial 제외\n', section(table, 'macro_excl_vial', 'delta'),
-          '\n### vial\n', section(table, 'vial', 'delta')]
+          '\n## 조명 간 비교 (Δ, scene 부트스트랩)\n', '### 주 수치: 7개 범주 macro (vial 제외)\n',
+          section(table, 'macro_excl_vial', 'delta'),
+          '\n### vial\n', section(table, 'vial', 'delta'),
+          '\n## 부록 A. 8개 범주 macro (vial 포함)\n', section(table, 'macro_all'),
+          '\n### 조명 간 비교 (Δ), 8개 범주 macro\n', section(table, 'macro_all', 'delta'),
+          '\n## 부록 B. 범주별 표\n']
     for c in CATEGORIES:
         if c == 'vial':
             continue
-        md += [f'\n## {c}\n', section(table, c), '\n', section(table, c, 'delta')]
+        md += [f'\n### {c}\n', section(table, c), '\n', section(table, c, 'delta')]
     return '\n'.join(md)
 
 
