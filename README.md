@@ -119,6 +119,10 @@ SUPERADD_CONFIG=configs/superadd_test_public_withgood.json \
 python -m eval.image_scores superadd/outputs/maps_split results/superadd_image_scores.csv
 # 3) 기준선 표 → results/baseline_table.csv / .md
 python -m eval.baseline_table            # --boot 2000 --seed 20261208 (기본값)
+# 4) 보호지표: 조명 조건별 픽셀 SegF1 (원본 test.py와 같은 계산) → results/segf1_table.csv / .md
+SUPERADD_CONFIG=configs/superadd_test_public_withgood.json \
+    python -m eval.pixel_counts superadd/outputs/maps_split results/superadd_pixel_counts.csv
+python -m eval.segf1_table
 # (참고) 조명 변화의 공간 불균일도 → results/lighting_nonuniformity.csv
 python scripts/lighting_nonuniformity.py superadd/data/mvtec_ad_2 results/lighting_nonuniformity.csv
 ```
@@ -141,6 +145,12 @@ python scripts/lighting_nonuniformity.py superadd/data/mvtec_ad_2 results/lighti
 |---|---:|---:|
 | 국소 조명 − regular | +15.3 [+5.6, +28.3] | −3.4 [−8.5, +1.8] |
 | 전역 노출 − regular | +5.7 [−4.4, +13.1] | −2.3 [−5.2, +0.4] |
+
+**보호지표 기준값**: regular 조명 SegF1 (bad-only = 논문 설정, 7개 범주 macro) = **61.85**
+([results/segf1_table.md](results/segf1_table.md)).
+- 원본 test.py와 같은 방법(1/4 평가 그리드, 범주별 픽셀 풀링)으로 계산했다. 8개 범주 · 전체 조명으로 계산하면 62.61로, 논문과 같다.
+- SegF1은 픽셀을 풀링하므로 결함 면적이 큰 소수의 이미지가 값을 좌우한다(예: fabric regular에서는 한 이미지가 TP의 99%). 그래서 부트스트랩 CI가 넓고 비대칭이다.
+- 방법을 비교할 때는 같은 이미지에서 기준선과의 차이(Δ)로 판단한다.
 
 AUROC는 유지, FPR만 증가 → C 먼저
 

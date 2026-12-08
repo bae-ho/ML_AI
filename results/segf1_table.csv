@@ -1,0 +1,157 @@
+bootstrap,kind,report,scope,condition,n_categories,categories,n_good,n_bad,ci_unit,segf1_badonly,segf1_badonly_lo,segf1_badonly_hi,segf1_withgood,segf1_withgood_lo,segf1_withgood_hi
+B=2000 seed=20261208,condition,category,can,regular,1,can,12,15,image,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000
+B=2000 seed=20261208,condition,category,fabric,regular,1,fabric,11,15,image,0.9494,0.1428,0.9624,0.9494,0.1428,0.9624
+B=2000 seed=20261208,condition,category,fruit_jelly,regular,1,fruit_jelly,5,15,image,0.5559,0.2902,0.7173,0.5559,0.2902,0.7173
+B=2000 seed=20261208,condition,category,rice,regular,1,rice,7,15,image,0.7284,0.4397,0.7972,0.7282,0.4396,0.7972
+B=2000 seed=20261208,condition,category,sheet_metal,regular,1,sheet_metal,4,15,image,0.5264,0.3805,0.7109,0.5264,0.3805,0.7109
+B=2000 seed=20261208,condition,category,vial,regular,1,vial,5,15,image,0.6603,0.5019,0.7555,0.6580,0.5000,0.7534
+B=2000 seed=20261208,condition,category,wallplugs,regular,1,wallplugs,10,15,image,0.8071,0.1636,0.9182,0.8065,0.1630,0.9178
+B=2000 seed=20261208,condition,category,walnuts,regular,1,walnuts,10,15,image,0.7624,0.5319,0.8752,0.7624,0.5319,0.8752
+B=2000 seed=20261208,condition,main,macro_excl_vial,regular,7,can fabric fruit_jelly rice sheet_metal wallplugs walnuts,59,105,image,0.6185,0.4421,0.6576,0.6184,0.4420,0.6574
+B=2000 seed=20261208,condition,appendix,macro_all,regular,8,can fabric fruit_jelly rice sheet_metal vial wallplugs walnuts,64,120,image,0.6237,0.4687,0.6601,0.6234,0.4683,0.6598
+B=2000 seed=20261208,condition,category,can,overexposed,1,can,12,15,image,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000
+B=2000 seed=20261208,condition,category,fabric,overexposed,1,fabric,11,15,image,0.9482,0.1702,0.9618,0.9482,0.1702,0.9618
+B=2000 seed=20261208,condition,category,fruit_jelly,overexposed,1,fruit_jelly,5,15,image,0.5457,0.3004,0.7068,0.5457,0.3004,0.7068
+B=2000 seed=20261208,condition,category,rice,overexposed,1,rice,7,15,image,0.7287,0.4400,0.7960,0.7282,0.4379,0.7955
+B=2000 seed=20261208,condition,category,sheet_metal,overexposed,1,sheet_metal,4,15,image,0.5304,0.3971,0.7158,0.5304,0.3971,0.7158
+B=2000 seed=20261208,condition,category,vial,overexposed,1,vial,5,15,image,0.5595,0.4434,0.6807,0.5566,0.4395,0.6752
+B=2000 seed=20261208,condition,category,wallplugs,overexposed,1,wallplugs,10,15,image,0.8058,0.1398,0.9152,0.8052,0.1394,0.9146
+B=2000 seed=20261208,condition,category,walnuts,overexposed,1,walnuts,10,15,image,0.7720,0.5517,0.8815,0.7720,0.5517,0.8815
+B=2000 seed=20261208,condition,main,macro_excl_vial,overexposed,7,can fabric fruit_jelly rice sheet_metal wallplugs walnuts,59,105,image,0.6187,0.4496,0.6566,0.6185,0.4494,0.6564
+B=2000 seed=20261208,condition,appendix,macro_all,overexposed,8,can fabric fruit_jelly rice sheet_metal vial wallplugs walnuts,64,120,image,0.6113,0.4633,0.6479,0.6108,0.4625,0.6469
+B=2000 seed=20261208,condition,category,can,underexposed,1,can,12,15,image,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000
+B=2000 seed=20261208,condition,category,fabric,underexposed,1,fabric,11,15,image,0.9490,0.1733,0.9621,0.9490,0.1733,0.9621
+B=2000 seed=20261208,condition,category,fruit_jelly,underexposed,1,fruit_jelly,5,15,image,0.5325,0.2831,0.6805,0.5324,0.2828,0.6803
+B=2000 seed=20261208,condition,category,rice,underexposed,1,rice,7,15,image,0.7285,0.4438,0.8013,0.7284,0.4436,0.8012
+B=2000 seed=20261208,condition,category,sheet_metal,underexposed,1,sheet_metal,4,15,image,0.5518,0.3368,0.7058,0.5518,0.3368,0.7058
+B=2000 seed=20261208,condition,category,vial,underexposed,1,vial,5,15,image,0.6657,0.5163,0.7551,0.6632,0.5143,0.7534
+B=2000 seed=20261208,condition,category,wallplugs,underexposed,1,wallplugs,10,15,image,0.8053,0.1404,0.9163,0.8045,0.1403,0.9157
+B=2000 seed=20261208,condition,category,walnuts,underexposed,1,walnuts,10,15,image,0.7760,0.5562,0.8881,0.7760,0.5562,0.8881
+B=2000 seed=20261208,condition,main,macro_excl_vial,underexposed,7,can fabric fruit_jelly rice sheet_metal wallplugs walnuts,59,105,image,0.6204,0.4487,0.6567,0.6203,0.4486,0.6566
+B=2000 seed=20261208,condition,appendix,macro_all,underexposed,8,can fabric fruit_jelly rice sheet_metal vial wallplugs walnuts,64,120,image,0.6261,0.4774,0.6569,0.6256,0.4771,0.6562
+B=2000 seed=20261208,condition,category,can,shift_1,1,can,12,15,image,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000
+B=2000 seed=20261208,condition,category,fabric,shift_1,1,fabric,11,15,image,0.9434,0.1844,0.9626,0.9434,0.1844,0.9626
+B=2000 seed=20261208,condition,category,fruit_jelly,shift_1,1,fruit_jelly,5,15,image,0.5536,0.3023,0.6934,0.5535,0.3023,0.6933
+B=2000 seed=20261208,condition,category,rice,shift_1,1,rice,7,15,image,0.7261,0.4152,0.8038,0.7254,0.4130,0.8031
+B=2000 seed=20261208,condition,category,sheet_metal,shift_1,1,sheet_metal,4,15,image,0.6555,0.3994,0.7416,0.6555,0.3994,0.7416
+B=2000 seed=20261208,condition,category,vial,shift_1,1,vial,5,15,image,0.6406,0.4636,0.7448,0.6379,0.4595,0.7418
+B=2000 seed=20261208,condition,category,wallplugs,shift_1,1,wallplugs,10,15,image,0.8064,0.1619,0.9160,0.6820,0.0888,0.8661
+B=2000 seed=20261208,condition,category,walnuts,shift_1,1,walnuts,10,15,image,0.7196,0.4937,0.8495,0.6951,0.4669,0.8262
+B=2000 seed=20261208,condition,main,macro_excl_vial,shift_1,7,can fabric fruit_jelly rice sheet_metal wallplugs walnuts,59,105,image,0.6292,0.4546,0.6598,0.6078,0.4345,0.6434
+B=2000 seed=20261208,condition,appendix,macro_all,shift_1,8,can fabric fruit_jelly rice sheet_metal vial wallplugs walnuts,64,120,image,0.6306,0.4743,0.6574,0.6116,0.4566,0.6436
+B=2000 seed=20261208,condition,category,can,shift_2,1,can,12,15,image,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000
+B=2000 seed=20261208,condition,category,fabric,shift_2,1,fabric,11,15,image,0.9096,0.0624,0.9372,0.9084,0.0612,0.9366
+B=2000 seed=20261208,condition,category,rice,shift_2,1,rice,7,15,image,0.7444,0.5023,0.8066,0.7443,0.5019,0.8064
+B=2000 seed=20261208,condition,category,sheet_metal,shift_2,1,sheet_metal,4,15,image,0.6517,0.3892,0.7473,0.6517,0.3892,0.7473
+B=2000 seed=20261208,condition,category,vial,shift_2,1,vial,5,15,image,0.6655,0.5197,0.7598,0.6638,0.5172,0.7585
+B=2000 seed=20261208,condition,category,wallplugs,shift_2,1,wallplugs,10,15,image,0.7329,0.1013,0.8693,0.3828,0.0207,0.6954
+B=2000 seed=20261208,condition,category,walnuts,shift_2,1,walnuts,10,15,image,0.7750,0.5509,0.8923,0.7750,0.5509,0.8923
+B=2000 seed=20261208,condition,main,macro_excl_vial,shift_2,6,can fabric rice sheet_metal wallplugs walnuts,54,90,image,0.6356,0.4157,0.6713,0.5770,0.3849,0.6314
+B=2000 seed=20261208,condition,appendix,macro_all,shift_2,7,can fabric rice sheet_metal vial wallplugs walnuts,59,105,image,0.6399,0.4498,0.6727,0.5894,0.4195,0.6392
+B=2000 seed=20261208,condition,category,can,shift_3,1,can,12,15,image,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000
+B=2000 seed=20261208,condition,category,fabric,shift_3,1,fabric,11,15,image,0.9262,0.0763,0.9513,0.9255,0.0749,0.9512
+B=2000 seed=20261208,condition,category,rice,shift_3,1,rice,7,15,image,0.7422,0.4994,0.8075,0.7418,0.4983,0.8073
+B=2000 seed=20261208,condition,category,sheet_metal,shift_3,1,sheet_metal,4,15,image,0.6639,0.3920,0.7338,0.6639,0.3920,0.7338
+B=2000 seed=20261208,condition,category,vial,shift_3,1,vial,5,15,image,0.6760,0.5463,0.7570,0.6727,0.5409,0.7534
+B=2000 seed=20261208,condition,category,wallplugs,shift_3,1,wallplugs,10,15,image,0.7979,0.1767,0.9160,0.7010,0.1040,0.8705
+B=2000 seed=20261208,condition,category,walnuts,shift_3,1,walnuts,10,15,image,0.7400,0.5219,0.8573,0.7303,0.5148,0.8496
+B=2000 seed=20261208,condition,main,macro_excl_vial,shift_3,6,can fabric rice sheet_metal wallplugs walnuts,54,90,image,0.6450,0.4375,0.6771,0.6271,0.4211,0.6632
+B=2000 seed=20261208,condition,appendix,macro_all,shift_3,7,can fabric rice sheet_metal vial wallplugs walnuts,59,105,image,0.6495,0.4678,0.6783,0.6336,0.4520,0.6673
+B=2000 seed=20261208,condition,category,vial,shift_4,1,vial,5,15,image,0.6580,0.5301,0.7354,0.6541,0.5232,0.7321
+B=2000 seed=20261208,condition,appendix,macro_all,shift_4,1,vial,5,15,image,0.6580,0.5301,0.7354,0.6541,0.5232,0.7321
+B=2000 seed=20261208,condition,category,can,global_exposure,1,can,24,30,scene,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000
+B=2000 seed=20261208,condition,category,fabric,global_exposure,1,fabric,22,30,scene,0.9486,0.1779,0.9620,0.9486,0.1779,0.9620
+B=2000 seed=20261208,condition,category,fruit_jelly,global_exposure,1,fruit_jelly,10,30,scene,0.5390,0.2707,0.6988,0.5389,0.2706,0.6986
+B=2000 seed=20261208,condition,category,rice,global_exposure,1,rice,14,30,scene,0.7286,0.4295,0.8016,0.7283,0.4286,0.8013
+B=2000 seed=20261208,condition,category,sheet_metal,global_exposure,1,sheet_metal,8,30,scene,0.5411,0.3938,0.7056,0.5411,0.3938,0.7056
+B=2000 seed=20261208,condition,category,vial,global_exposure,1,vial,10,30,scene,0.6150,0.4784,0.7072,0.6123,0.4763,0.7043
+B=2000 seed=20261208,condition,category,wallplugs,global_exposure,1,wallplugs,20,30,scene,0.8055,0.1324,0.9189,0.8048,0.1318,0.9185
+B=2000 seed=20261208,condition,category,walnuts,global_exposure,1,walnuts,20,30,scene,0.7740,0.5529,0.8861,0.7740,0.5529,0.8861
+B=2000 seed=20261208,condition,main,macro_excl_vial,global_exposure,7,can fabric fruit_jelly rice sheet_metal wallplugs walnuts,118,210,scene,0.6195,0.4468,0.6539,0.6194,0.4466,0.6538
+B=2000 seed=20261208,condition,appendix,macro_all,global_exposure,8,can fabric fruit_jelly rice sheet_metal vial wallplugs walnuts,128,240,scene,0.6190,0.4686,0.6503,0.6185,0.4681,0.6497
+B=2000 seed=20261208,condition,category,can,spotlight,1,can,36,45,scene,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000
+B=2000 seed=20261208,condition,category,fabric,spotlight,1,fabric,33,45,scene,0.9262,0.0878,0.9503,0.9255,0.0846,0.9501
+B=2000 seed=20261208,condition,category,fruit_jelly,spotlight,1,fruit_jelly,5,15,scene,0.5536,0.3141,0.7048,0.5535,0.3140,0.7048
+B=2000 seed=20261208,condition,category,rice,spotlight,1,rice,21,45,scene,0.7377,0.4748,0.8076,0.7373,0.4745,0.8076
+B=2000 seed=20261208,condition,category,sheet_metal,spotlight,1,sheet_metal,12,45,scene,0.6571,0.4230,0.7358,0.6571,0.4230,0.7358
+B=2000 seed=20261208,condition,category,vial,spotlight,1,vial,20,60,scene,0.6600,0.5214,0.7497,0.6571,0.5168,0.7465
+B=2000 seed=20261208,condition,category,wallplugs,spotlight,1,wallplugs,30,45,scene,0.7783,0.1383,0.8966,0.5479,0.0514,0.7850
+B=2000 seed=20261208,condition,category,walnuts,spotlight,1,walnuts,30,45,scene,0.7441,0.5163,0.8625,0.7319,0.5075,0.8479
+B=2000 seed=20261208,condition,main,macro_excl_vial,spotlight,7,can fabric fruit_jelly rice sheet_metal wallplugs walnuts,167,285,scene,0.6281,0.4406,0.6571,0.5933,0.4167,0.6332
+B=2000 seed=20261208,condition,appendix,macro_all,spotlight,8,can fabric fruit_jelly rice sheet_metal vial wallplugs walnuts,187,345,scene,0.6321,0.4669,0.6595,0.6013,0.4458,0.6367
+B=2000 seed=20261208,condition,category,can,spotlight_excl_sheet_metal,1,can,36,45,scene,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000
+B=2000 seed=20261208,condition,category,fabric,spotlight_excl_sheet_metal,1,fabric,33,45,scene,0.9262,0.0878,0.9503,0.9255,0.0846,0.9501
+B=2000 seed=20261208,condition,category,fruit_jelly,spotlight_excl_sheet_metal,1,fruit_jelly,5,15,scene,0.5536,0.3141,0.7048,0.5535,0.3140,0.7048
+B=2000 seed=20261208,condition,category,rice,spotlight_excl_sheet_metal,1,rice,21,45,scene,0.7377,0.4748,0.8076,0.7373,0.4745,0.8076
+B=2000 seed=20261208,condition,category,vial,spotlight_excl_sheet_metal,1,vial,20,60,scene,0.6600,0.5214,0.7497,0.6571,0.5168,0.7465
+B=2000 seed=20261208,condition,category,wallplugs,spotlight_excl_sheet_metal,1,wallplugs,30,45,scene,0.7783,0.1383,0.8966,0.5479,0.0514,0.7850
+B=2000 seed=20261208,condition,category,walnuts,spotlight_excl_sheet_metal,1,walnuts,30,45,scene,0.7441,0.5163,0.8625,0.7319,0.5075,0.8479
+B=2000 seed=20261208,condition,main,macro_excl_vial,spotlight_excl_sheet_metal,6,can fabric fruit_jelly rice wallplugs walnuts,155,240,scene,0.6233,0.4122,0.6594,0.5827,0.3834,0.6317
+B=2000 seed=20261208,condition,appendix,macro_all,spotlight_excl_sheet_metal,7,can fabric fruit_jelly rice vial wallplugs walnuts,175,300,scene,0.6286,0.4433,0.6622,0.5933,0.4219,0.6344
+B=2000 seed=20261208,condition,category,fabric,spotlight_excl_can,1,fabric,33,45,scene,0.9262,0.0878,0.9503,0.9255,0.0846,0.9501
+B=2000 seed=20261208,condition,category,fruit_jelly,spotlight_excl_can,1,fruit_jelly,5,15,scene,0.5536,0.3141,0.7048,0.5535,0.3140,0.7048
+B=2000 seed=20261208,condition,category,rice,spotlight_excl_can,1,rice,21,45,scene,0.7377,0.4748,0.8076,0.7373,0.4745,0.8076
+B=2000 seed=20261208,condition,category,sheet_metal,spotlight_excl_can,1,sheet_metal,12,45,scene,0.6571,0.4230,0.7358,0.6571,0.4230,0.7358
+B=2000 seed=20261208,condition,category,vial,spotlight_excl_can,1,vial,20,60,scene,0.6600,0.5214,0.7497,0.6571,0.5168,0.7465
+B=2000 seed=20261208,condition,category,wallplugs,spotlight_excl_can,1,wallplugs,30,45,scene,0.7783,0.1383,0.8966,0.5479,0.0514,0.7850
+B=2000 seed=20261208,condition,category,walnuts,spotlight_excl_can,1,walnuts,30,45,scene,0.7441,0.5163,0.8625,0.7319,0.5075,0.8479
+B=2000 seed=20261208,condition,main,macro_excl_vial,spotlight_excl_can,6,fabric fruit_jelly rice sheet_metal wallplugs walnuts,131,240,scene,0.7328,0.5141,0.7666,0.6922,0.4862,0.7387
+B=2000 seed=20261208,condition,appendix,macro_all,spotlight_excl_can,7,fabric fruit_jelly rice sheet_metal vial wallplugs walnuts,151,300,scene,0.7224,0.5336,0.7538,0.6872,0.5095,0.7277
+B=2000 seed=20261208,condition,category,can,all_lighting,1,can,72,90,scene,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000
+B=2000 seed=20261208,condition,category,fabric,all_lighting,1,fabric,66,90,scene,0.9374,0.1151,0.9560,0.9371,0.1138,0.9559
+B=2000 seed=20261208,condition,category,fruit_jelly,all_lighting,1,fruit_jelly,20,60,scene,0.5468,0.2885,0.7031,0.5467,0.2884,0.7030
+B=2000 seed=20261208,condition,category,rice,all_lighting,1,rice,42,90,scene,0.7331,0.4511,0.8038,0.7328,0.4503,0.8038
+B=2000 seed=20261208,condition,category,sheet_metal,all_lighting,1,sheet_metal,24,90,scene,0.5954,0.4099,0.7163,0.5954,0.4099,0.7163
+B=2000 seed=20261208,condition,category,vial,all_lighting,1,vial,35,105,scene,0.6477,0.5069,0.7345,0.6449,0.5042,0.7321
+B=2000 seed=20261208,condition,category,wallplugs,all_lighting,1,wallplugs,60,90,scene,0.7916,0.1332,0.9071,0.6496,0.0729,0.8348
+B=2000 seed=20261208,condition,category,walnuts,all_lighting,1,walnuts,60,90,scene,0.7569,0.5333,0.8707,0.7505,0.5283,0.8639
+B=2000 seed=20261208,condition,main,macro_excl_vial,all_lighting,7,can fabric fruit_jelly rice sheet_metal wallplugs walnuts,344,600,scene,0.6230,0.4410,0.6541,0.6017,0.4226,0.6390
+B=2000 seed=20261208,condition,appendix,macro_all,all_lighting,8,can fabric fruit_jelly rice sheet_metal vial wallplugs walnuts,379,705,scene,0.6261,0.4668,0.6549,0.6071,0.4513,0.6394
+B=2000 seed=20261208,delta,category,can,spotlight - regular,1,can,36,45,scene,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000
+B=2000 seed=20261208,delta,category,fabric,spotlight - regular,1,fabric,33,45,scene,-0.0232,-0.1973,-0.0105,-0.0239,-0.2005,-0.0108
+B=2000 seed=20261208,delta,category,fruit_jelly,spotlight - regular,1,fruit_jelly,5,15,scene,-0.0023,-0.0536,0.0635,-0.0024,-0.0536,0.0634
+B=2000 seed=20261208,delta,category,rice,spotlight - regular,1,rice,21,45,scene,0.0093,-0.0023,0.0464,0.0091,-0.0024,0.0462
+B=2000 seed=20261208,delta,category,sheet_metal,spotlight - regular,1,sheet_metal,12,45,scene,0.1307,-0.0034,0.1944,0.1307,-0.0034,0.1944
+B=2000 seed=20261208,delta,category,vial,spotlight - regular,1,vial,20,60,scene,-0.0003,-0.0218,0.0355,-0.0009,-0.0217,0.0353
+B=2000 seed=20261208,delta,category,wallplugs,spotlight - regular,1,wallplugs,30,45,scene,-0.0289,-0.0728,-0.0046,-0.2586,-0.4332,-0.0670
+B=2000 seed=20261208,delta,category,walnuts,spotlight - regular,1,walnuts,30,45,scene,-0.0183,-0.0585,0.0169,-0.0305,-0.0719,0.0055
+B=2000 seed=20261208,delta,main,macro_excl_vial,spotlight - regular,7,can fabric fruit_jelly rice sheet_metal wallplugs walnuts,167,285,scene,0.0096,-0.0274,0.0241,-0.0251,-0.0680,0.0044
+B=2000 seed=20261208,delta,appendix,macro_all,spotlight - regular,8,can fabric fruit_jelly rice sheet_metal vial wallplugs walnuts,187,345,scene,0.0084,-0.0239,0.0212,-0.0221,-0.0593,0.0042
+B=2000 seed=20261208,delta,category,can,spotlight_excl_sheet_metal - regular,1,can,36,45,scene,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000
+B=2000 seed=20261208,delta,category,fabric,spotlight_excl_sheet_metal - regular,1,fabric,33,45,scene,-0.0232,-0.1973,-0.0105,-0.0239,-0.2005,-0.0108
+B=2000 seed=20261208,delta,category,fruit_jelly,spotlight_excl_sheet_metal - regular,1,fruit_jelly,5,15,scene,-0.0023,-0.0536,0.0635,-0.0024,-0.0536,0.0634
+B=2000 seed=20261208,delta,category,rice,spotlight_excl_sheet_metal - regular,1,rice,21,45,scene,0.0093,-0.0023,0.0464,0.0091,-0.0024,0.0462
+B=2000 seed=20261208,delta,category,vial,spotlight_excl_sheet_metal - regular,1,vial,20,60,scene,-0.0003,-0.0218,0.0355,-0.0009,-0.0217,0.0353
+B=2000 seed=20261208,delta,category,wallplugs,spotlight_excl_sheet_metal - regular,1,wallplugs,30,45,scene,-0.0289,-0.0728,-0.0046,-0.2586,-0.4332,-0.0670
+B=2000 seed=20261208,delta,category,walnuts,spotlight_excl_sheet_metal - regular,1,walnuts,30,45,scene,-0.0183,-0.0585,0.0169,-0.0305,-0.0719,0.0055
+B=2000 seed=20261208,delta,main,macro_excl_vial,spotlight_excl_sheet_metal - regular,6,can fabric fruit_jelly rice wallplugs walnuts,155,240,scene,-0.0106,-0.0433,0.0034,-0.0511,-0.0897,-0.0174
+B=2000 seed=20261208,delta,appendix,macro_all,spotlight_excl_sheet_metal - regular,7,can fabric fruit_jelly rice vial wallplugs walnuts,175,300,scene,-0.0091,-0.0372,0.0030,-0.0439,-0.0778,-0.0148
+B=2000 seed=20261208,delta,category,fabric,spotlight_excl_can - regular,1,fabric,33,45,scene,-0.0232,-0.1973,-0.0105,-0.0239,-0.2005,-0.0108
+B=2000 seed=20261208,delta,category,fruit_jelly,spotlight_excl_can - regular,1,fruit_jelly,5,15,scene,-0.0023,-0.0536,0.0635,-0.0024,-0.0536,0.0634
+B=2000 seed=20261208,delta,category,rice,spotlight_excl_can - regular,1,rice,21,45,scene,0.0093,-0.0023,0.0464,0.0091,-0.0024,0.0462
+B=2000 seed=20261208,delta,category,sheet_metal,spotlight_excl_can - regular,1,sheet_metal,12,45,scene,0.1307,-0.0034,0.1944,0.1307,-0.0034,0.1944
+B=2000 seed=20261208,delta,category,vial,spotlight_excl_can - regular,1,vial,20,60,scene,-0.0003,-0.0218,0.0355,-0.0009,-0.0217,0.0353
+B=2000 seed=20261208,delta,category,wallplugs,spotlight_excl_can - regular,1,wallplugs,30,45,scene,-0.0289,-0.0728,-0.0046,-0.2586,-0.4332,-0.0670
+B=2000 seed=20261208,delta,category,walnuts,spotlight_excl_can - regular,1,walnuts,30,45,scene,-0.0183,-0.0585,0.0169,-0.0305,-0.0719,0.0055
+B=2000 seed=20261208,delta,main,macro_excl_vial,spotlight_excl_can - regular,6,fabric fruit_jelly rice sheet_metal wallplugs walnuts,131,240,scene,0.0112,-0.0319,0.0281,-0.0293,-0.0793,0.0052
+B=2000 seed=20261208,delta,appendix,macro_all,spotlight_excl_can - regular,7,fabric fruit_jelly rice sheet_metal vial wallplugs walnuts,151,300,scene,0.0096,-0.0273,0.0242,-0.0252,-0.0678,0.0048
+B=2000 seed=20261208,delta,category,can,global_exposure - regular,1,can,24,30,scene,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000
+B=2000 seed=20261208,delta,category,fabric,global_exposure - regular,1,fabric,22,30,scene,-0.0008,-0.0039,0.0150,-0.0008,-0.0039,0.0150
+B=2000 seed=20261208,delta,category,fruit_jelly,global_exposure - regular,1,fruit_jelly,10,30,scene,-0.0169,-0.0500,0.0054,-0.0170,-0.0501,0.0053
+B=2000 seed=20261208,delta,category,rice,global_exposure - regular,1,rice,14,30,scene,0.0002,-0.0082,0.0047,0.0001,-0.0087,0.0045
+B=2000 seed=20261208,delta,category,sheet_metal,global_exposure - regular,1,sheet_metal,8,30,scene,0.0147,-0.0112,0.0253,0.0147,-0.0112,0.0253
+B=2000 seed=20261208,delta,category,vial,global_exposure - regular,1,vial,10,30,scene,-0.0453,-0.0753,0.0005,-0.0457,-0.0756,-0.0004
+B=2000 seed=20261208,delta,category,wallplugs,global_exposure - regular,1,wallplugs,20,30,scene,-0.0016,-0.0209,0.0022,-0.0016,-0.0211,0.0021
+B=2000 seed=20261208,delta,category,walnuts,global_exposure - regular,1,walnuts,20,30,scene,0.0116,-0.0002,0.0371,0.0116,-0.0002,0.0371
+B=2000 seed=20261208,delta,main,macro_excl_vial,global_exposure - regular,7,can fabric fruit_jelly rice sheet_metal wallplugs walnuts,118,210,scene,0.0010,-0.0068,0.0063,0.0010,-0.0069,0.0063
+B=2000 seed=20261208,delta,appendix,macro_all,global_exposure - regular,8,can fabric fruit_jelly rice sheet_metal vial wallplugs walnuts,128,240,scene,-0.0048,-0.0127,0.0030,-0.0048,-0.0128,0.0028
+B=2000 seed=20261208,delta,category,can,spotlight - global_exposure,1,can,36,45,scene,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000
+B=2000 seed=20261208,delta,category,fabric,spotlight - global_exposure,1,fabric,33,45,scene,-0.0224,-0.1976,-0.0100,-0.0231,-0.2002,-0.0102
+B=2000 seed=20261208,delta,category,fruit_jelly,spotlight - global_exposure,1,fruit_jelly,5,15,scene,0.0145,-0.0193,0.0714,0.0146,-0.0192,0.0714
+B=2000 seed=20261208,delta,category,rice,spotlight - global_exposure,1,rice,21,45,scene,0.0091,-0.0011,0.0507,0.0090,-0.0011,0.0505
+B=2000 seed=20261208,delta,category,sheet_metal,spotlight - global_exposure,1,sheet_metal,12,45,scene,0.1160,-0.0021,0.1698,0.1160,-0.0021,0.1698
+B=2000 seed=20261208,delta,category,vial,spotlight - global_exposure,1,vial,20,60,scene,0.0450,-0.0057,0.0801,0.0448,-0.0051,0.0802
+B=2000 seed=20261208,delta,category,wallplugs,spotlight - global_exposure,1,wallplugs,30,45,scene,-0.0273,-0.0630,0.0039,-0.2570,-0.4300,-0.0619
+B=2000 seed=20261208,delta,category,walnuts,spotlight - global_exposure,1,walnuts,30,45,scene,-0.0299,-0.0620,-0.0101,-0.0421,-0.0802,-0.0196
+B=2000 seed=20261208,delta,main,macro_excl_vial,spotlight - global_exposure,7,can fabric fruit_jelly rice sheet_metal wallplugs walnuts,167,285,scene,0.0086,-0.0249,0.0210,-0.0261,-0.0666,0.0025
+B=2000 seed=20261208,delta,appendix,macro_all,spotlight - global_exposure,8,can fabric fruit_jelly rice sheet_metal vial wallplugs walnuts,187,345,scene,0.0131,-0.0179,0.0245,-0.0172,-0.0537,0.0081
