@@ -39,7 +39,9 @@ def main() -> None:
                          closing_lower_threshold=config['closing_lower_threshold'],
                          binary_erosion=config['binary_erosion'],
                          brightness_augmentation=config['brightness_augmentation'],
-                         device='cuda')
+                         device='cuda',
+                         # under-the-spotlight: None (baseline) | 'spotlight' (A v1) | 'global_matched'
+                         lighting_augmentation=config.get('lighting_augmentation'))
 
         # train model on anomaly free images
         model.train(train_images)

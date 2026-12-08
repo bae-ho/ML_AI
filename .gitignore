@@ -18,6 +18,7 @@ superadd/weights/*
 !superadd/weights/.gitkeep
 superadd/models/*
 !superadd/models/.gitkeep
+superadd/models_*/
 
 # ---- Large outputs (anomaly maps, predictions, submissions) ----
 superadd/outputs/

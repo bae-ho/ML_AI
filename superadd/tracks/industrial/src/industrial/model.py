@@ -1,3 +1,4 @@
+from industrial.synthetic_lighting import LightingAugmentation
 import torch
 import gc
 import numpy as np
@@ -15,8 +16,11 @@ import json
 
 class PreProcessing:
 
-    def __init__(self, device, resize_factor, brightness_augmentation = (1, 1), normalization='imagenet'):
+    def __init__(self, device, resize_factor, brightness_augmentation = (1, 1), normalization='imagenet',
+                 lighting_augmentation=None):
         self.device = device
+        # under-the-spotlight: optional parametric lighting augmentation (None = upstream behaviour)
+        self.lighting_augmentation = LightingAugmentation(lighting_augmentation)
         self.resize_factor = resize_factor
         self.min_brightness_factor, self.max_brightness_factor = brightness_augmentation
 
@@ -32,6 +36,7 @@ class PreProcessing:
 
     def __call__(self, x: torch.Tensor):
         assert x.ndim == 4
+        x = self.lighting_augmentation(x)
         factor = np.random.uniform(self.min_brightness_factor, self.max_brightness_factor)
         x = torch.clip(x * factor, 0, 1)
         new_shape = (int(x.shape[-2] * self.resize_factor), int(x.shape[-1] * self.resize_factor))
@@ -160,12 +165,13 @@ class SuperADD:
                  patch_size: int, patch_overlap: int, max_database_size: int, subsampling_iterations: int,
                  threshold_percentile: float, threshold_factor: float, evaluation_downscale: int,
                  closing_radius: int, closing_angles: int, closing_lower_threshold: float, binary_erosion: int,
-                 brightness_augmentation = (1, 1), device='cuda'):
+                 brightness_augmentation = (1, 1), device='cuda', lighting_augmentation=None):
         self.backbone_name = backbone
         self.threshold_fraction = threshold_fraction
         self.device = device
         self.layers = layers
-        self.augmented_preprocessing = PreProcessing(device, resize_factor, brightness_augmentation)
+        self.augmented_preprocessing = PreProcessing(device, resize_factor, brightness_augmentation,
+                                                     lighting_augmentation=lighting_augmentation)
         self.preprocessing = PreProcessing(device, resize_factor, (1., 1.))
         self.backbone = DinoV3Backbone(backbone, layers, device)
         self.patch_exec = PatchedExecution(patch_size, patch_overlap, self.backbone.model_patch_size)
@@ -272,7 +278,8 @@ class SuperADD:
             'closing_lower_threshold': self.postprocessing.closing_lower_threshold,
             'binary_erosion': self.postprocessing.binary_erosion,
             'brightness_augmentation': (self.augmented_preprocessing.min_brightness_factor, self.augmented_preprocessing.max_brightness_factor),
-            'device': self.device
+            'device': self.device,
+            'lighting_augmentation': self.augmented_preprocessing.lighting_augmentation.mode,
         }
 
         trained_configuration = {
