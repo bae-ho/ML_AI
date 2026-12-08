@@ -3,6 +3,10 @@
 **국소 조명 변화에서 메모리 뱅크 이상탐지기(SuperADD)의 오탐지 진단과 감소**
 — 대학원 「기계학습과 인공지능」 텀프로젝트 (데이터: MVTec AD 2)
 
+## 목표
+
+주 목표: 국소 조명 그룹 FPR@R95를 10%p 이상 낮추고, regular 조명 SegF1 하락은 1pt 이내로 유지한다. 10%p 미만이거나 보호지표가 깨지면 '메모리 뱅크 이상탐지기가 국소 조명에서 실패하는 이유' 분석 논문으로 전환한다.
+
 ## 출처와 라이선스
 
 - 기준 모델 코드: **[LukasRoom/SuperADD](https://github.com/LukasRoom/SuperADD) @ `44cf251`**
@@ -139,6 +143,11 @@ python scripts/lighting_nonuniformity.py superadd/data/mvtec_ad_2 results/lighti
 | 전역 노출 − regular | +5.7 [−4.4, +13.1] | −2.3 [−5.2, +0.4] |
 
 AUROC는 유지, FPR만 증가 → C 먼저
+
+- **모듈 A: 조명 증강 (파라메트릭 스포트라이트 증강).** 학습 시 국소 조명을 합성해 표현을 조명에 강하게 만드는 방법.
+- **모듈 C: 조명 인지 임계값 (illumination-aware threshold).** 조명 조건에 따라 판정 기준(점수 기준선)을 조정하는 방법.
+- **모듈 B:** 제안서 단계에서 범위에서 제외.
+- **단순 대조군 (예정):** 전역 밝기 증강 (A의 대조군), 이미지별 점수 정규화 (C의 대조군).
 
 ## 평가 규칙
 
