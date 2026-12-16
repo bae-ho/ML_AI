@@ -1,0 +1,275 @@
+bootstrap,scope,setting,condition,n_categories,ci_unit,pauroc,lo,hi
+B=1000 seed=20261208,macro_excl_vial,bad_only,regular,7,image,0.8424,0.8044,0.8676
+B=1000 seed=20261208,macro_excl_vial,bad_only,overexposed,7,image,0.8420,0.7978,0.8676
+B=1000 seed=20261208,macro_excl_vial,bad_only,underexposed,7,image,0.8416,0.8021,0.8668
+B=1000 seed=20261208,macro_excl_vial,bad_only,shift_1,7,image,0.8428,0.8029,0.8661
+B=1000 seed=20261208,macro_excl_vial,bad_only,shift_2,6,image,0.8498,0.8042,0.8748
+B=1000 seed=20261208,macro_excl_vial,bad_only,shift_3,6,image,0.8462,0.7990,0.8668
+B=1000 seed=20261208,macro_excl_vial,bad_only,global_exposure,7,scene,0.8418,0.7976,0.8664
+B=1000 seed=20261208,macro_excl_vial,bad_only,spotlight,7,scene,0.8420,0.7984,0.8647
+B=1000 seed=20261208,macro_excl_vial,bad_only,spotlight_excl_sheet_metal,6,scene,0.8258,0.7765,0.8537
+B=1000 seed=20261208,macro_excl_vial,bad_only,spotlight_excl_can,6,scene,0.8972,0.8482,0.9242
+B=1000 seed=20261208,macro_excl_vial,bad_only,all_lighting,7,scene,0.8412,0.7963,0.8649
+B=1000 seed=20261208,macro_excl_vial,bad_only,spotlight - regular,7,scene,-0.0005,-0.0100,0.0086
+B=1000 seed=20261208,macro_excl_vial,bad_only,global_exposure - regular,7,scene,-0.0007,-0.0020,0.0012
+B=1000 seed=20261208,macro_excl_vial,bad_only,spotlight_excl_sheet_metal - regular,6,scene,-0.0029,-0.0117,0.0032
+B=1000 seed=20261208,macro_excl_vial,with_good,regular,7,image,0.8481,0.8103,0.8723
+B=1000 seed=20261208,macro_excl_vial,with_good,overexposed,7,image,0.8477,0.8032,0.8723
+B=1000 seed=20261208,macro_excl_vial,with_good,underexposed,7,image,0.8471,0.8071,0.8711
+B=1000 seed=20261208,macro_excl_vial,with_good,shift_1,7,image,0.8468,0.8049,0.8687
+B=1000 seed=20261208,macro_excl_vial,with_good,shift_2,6,image,0.8532,0.8055,0.8758
+B=1000 seed=20261208,macro_excl_vial,with_good,shift_3,6,image,0.8505,0.8020,0.8703
+B=1000 seed=20261208,macro_excl_vial,with_good,global_exposure,7,scene,0.8474,0.8027,0.8703
+B=1000 seed=20261208,macro_excl_vial,with_good,spotlight,7,scene,0.8460,0.8010,0.8678
+B=1000 seed=20261208,macro_excl_vial,with_good,spotlight_excl_sheet_metal,6,scene,0.8295,0.7790,0.8559
+B=1000 seed=20261208,macro_excl_vial,with_good,spotlight_excl_can,6,scene,0.9021,0.8516,0.9271
+B=1000 seed=20261208,macro_excl_vial,with_good,all_lighting,7,scene,0.8460,0.8007,0.8685
+B=1000 seed=20261208,macro_excl_vial,with_good,spotlight - regular,7,scene,-0.0021,-0.0116,0.0060
+B=1000 seed=20261208,macro_excl_vial,with_good,global_exposure - regular,7,scene,-0.0007,-0.0020,0.0015
+B=1000 seed=20261208,macro_excl_vial,with_good,spotlight_excl_sheet_metal - regular,6,scene,-0.0041,-0.0138,0.0023
+B=1000 seed=20261208,macro_all,bad_only,regular,8,image,0.8409,0.8064,0.8659
+B=1000 seed=20261208,macro_all,bad_only,overexposed,8,image,0.8387,0.7985,0.8637
+B=1000 seed=20261208,macro_all,bad_only,underexposed,8,image,0.8403,0.8051,0.8646
+B=1000 seed=20261208,macro_all,bad_only,shift_1,8,image,0.8411,0.8038,0.8644
+B=1000 seed=20261208,macro_all,bad_only,shift_2,7,image,0.8461,0.8071,0.8700
+B=1000 seed=20261208,macro_all,bad_only,shift_3,7,image,0.8442,0.8034,0.8651
+B=1000 seed=20261208,macro_all,bad_only,shift_4,1,image,0.8224,0.7566,0.9102
+B=1000 seed=20261208,macro_all,bad_only,global_exposure,8,scene,0.8394,0.8003,0.8625
+B=1000 seed=20261208,macro_all,bad_only,spotlight,8,scene,0.8401,0.8030,0.8625
+B=1000 seed=20261208,macro_all,bad_only,spotlight_excl_sheet_metal,7,scene,0.8259,0.7845,0.8530
+B=1000 seed=20261208,macro_all,bad_only,spotlight_excl_can,7,scene,0.8872,0.8453,0.9126
+B=1000 seed=20261208,macro_all,bad_only,all_lighting,8,scene,0.8393,0.8016,0.8618
+B=1000 seed=20261208,macro_all,bad_only,spotlight - regular,8,scene,-0.0009,-0.0093,0.0070
+B=1000 seed=20261208,macro_all,bad_only,global_exposure - regular,8,scene,-0.0015,-0.0028,0.0005
+B=1000 seed=20261208,macro_all,bad_only,spotlight_excl_sheet_metal - regular,7,scene,-0.0030,-0.0106,0.0022
+B=1000 seed=20261208,macro_all,with_good,regular,8,image,0.8478,0.8125,0.8709
+B=1000 seed=20261208,macro_all,with_good,overexposed,8,image,0.8457,0.8049,0.8694
+B=1000 seed=20261208,macro_all,with_good,underexposed,8,image,0.8469,0.8119,0.8699
+B=1000 seed=20261208,macro_all,with_good,shift_1,8,image,0.8463,0.8066,0.8694
+B=1000 seed=20261208,macro_all,with_good,shift_2,7,image,0.8511,0.8100,0.8737
+B=1000 seed=20261208,macro_all,with_good,shift_3,7,image,0.8502,0.8081,0.8707
+B=1000 seed=20261208,macro_all,with_good,shift_4,1,image,0.8370,0.7714,0.9206
+B=1000 seed=20261208,macro_all,with_good,global_exposure,8,scene,0.8462,0.8074,0.8682
+B=1000 seed=20261208,macro_all,with_good,spotlight,8,scene,0.8455,0.8072,0.8664
+B=1000 seed=20261208,macro_all,with_good,spotlight_excl_sheet_metal,7,scene,0.8312,0.7885,0.8566
+B=1000 seed=20261208,macro_all,with_good,spotlight_excl_can,7,scene,0.8935,0.8502,0.9173
+B=1000 seed=20261208,macro_all,with_good,all_lighting,8,scene,0.8453,0.8066,0.8664
+B=1000 seed=20261208,macro_all,with_good,spotlight - regular,8,scene,-0.0024,-0.0110,0.0046
+B=1000 seed=20261208,macro_all,with_good,global_exposure - regular,8,scene,-0.0017,-0.0029,0.0006
+B=1000 seed=20261208,macro_all,with_good,spotlight_excl_sheet_metal - regular,7,scene,-0.0042,-0.0124,0.0015
+B=1000 seed=20261208,can,bad_only,regular,1,image,0.5119,0.4872,0.5734
+B=1000 seed=20261208,can,bad_only,overexposed,1,image,0.5154,0.4872,0.5826
+B=1000 seed=20261208,can,bad_only,underexposed,1,image,0.5133,0.4872,0.5746
+B=1000 seed=20261208,can,bad_only,shift_1,1,image,0.5222,0.4881,0.5651
+B=1000 seed=20261208,can,bad_only,shift_2,1,image,0.5163,0.4872,0.5712
+B=1000 seed=20261208,can,bad_only,shift_3,1,image,0.4990,0.4872,0.5213
+B=1000 seed=20261208,can,bad_only,global_exposure,1,scene,0.5144,0.4872,0.5772
+B=1000 seed=20261208,can,bad_only,spotlight,1,scene,0.5105,0.4875,0.5482
+B=1000 seed=20261208,can,bad_only,spotlight_excl_sheet_metal,1,scene,0.5105,0.4875,0.5482
+B=1000 seed=20261208,can,bad_only,all_lighting,1,scene,0.5161,0.4893,0.5651
+B=1000 seed=20261208,can,bad_only,spotlight - regular,1,scene,-0.0014,-0.0340,0.0256
+B=1000 seed=20261208,can,bad_only,global_exposure - regular,1,scene,0.0025,-0.0034,0.0098
+B=1000 seed=20261208,can,bad_only,spotlight_excl_sheet_metal - regular,1,scene,-0.0014,-0.0340,0.0256
+B=1000 seed=20261208,can,with_good,regular,1,image,0.5096,0.4872,0.5709
+B=1000 seed=20261208,can,with_good,overexposed,1,image,0.5136,0.4872,0.5798
+B=1000 seed=20261208,can,with_good,underexposed,1,image,0.5114,0.4872,0.5712
+B=1000 seed=20261208,can,with_good,shift_1,1,image,0.5185,0.4874,0.5624
+B=1000 seed=20261208,can,with_good,shift_2,1,image,0.5157,0.4872,0.5662
+B=1000 seed=20261208,can,with_good,shift_3,1,image,0.4986,0.4872,0.5212
+B=1000 seed=20261208,can,with_good,global_exposure,1,scene,0.5125,0.4872,0.5728
+B=1000 seed=20261208,can,with_good,spotlight,1,scene,0.5094,0.4875,0.5461
+B=1000 seed=20261208,can,with_good,spotlight_excl_sheet_metal,1,scene,0.5094,0.4875,0.5461
+B=1000 seed=20261208,can,with_good,all_lighting,1,scene,0.5144,0.4889,0.5609
+B=1000 seed=20261208,can,with_good,spotlight - regular,1,scene,-0.0001,-0.0302,0.0238
+B=1000 seed=20261208,can,with_good,global_exposure - regular,1,scene,0.0029,-0.0029,0.0106
+B=1000 seed=20261208,can,with_good,spotlight_excl_sheet_metal - regular,1,scene,-0.0001,-0.0302,0.0238
+B=1000 seed=20261208,fabric,bad_only,regular,1,image,0.8455,0.6786,0.9587
+B=1000 seed=20261208,fabric,bad_only,overexposed,1,image,0.8420,0.7093,0.9586
+B=1000 seed=20261208,fabric,bad_only,underexposed,1,image,0.8424,0.7110,0.9532
+B=1000 seed=20261208,fabric,bad_only,shift_1,1,image,0.8424,0.6796,0.9582
+B=1000 seed=20261208,fabric,bad_only,shift_2,1,image,0.8483,0.6996,0.9638
+B=1000 seed=20261208,fabric,bad_only,shift_3,1,image,0.8546,0.6913,0.9599
+B=1000 seed=20261208,fabric,bad_only,global_exposure,1,scene,0.8422,0.6948,0.9512
+B=1000 seed=20261208,fabric,bad_only,spotlight,1,scene,0.8452,0.7047,0.9557
+B=1000 seed=20261208,fabric,bad_only,spotlight_excl_sheet_metal,1,scene,0.8452,0.7047,0.9557
+B=1000 seed=20261208,fabric,bad_only,spotlight_excl_can,1,scene,0.8452,0.7047,0.9557
+B=1000 seed=20261208,fabric,bad_only,all_lighting,1,scene,0.8420,0.6995,0.9550
+B=1000 seed=20261208,fabric,bad_only,spotlight - regular,1,scene,-0.0003,-0.0083,0.0200
+B=1000 seed=20261208,fabric,bad_only,global_exposure - regular,1,scene,-0.0033,-0.0046,0.0064
+B=1000 seed=20261208,fabric,bad_only,spotlight_excl_sheet_metal - regular,1,scene,-0.0003,-0.0083,0.0200
+B=1000 seed=20261208,fabric,with_good,regular,1,image,0.8641,0.6891,0.9621
+B=1000 seed=20261208,fabric,with_good,overexposed,1,image,0.8610,0.7142,0.9611
+B=1000 seed=20261208,fabric,with_good,underexposed,1,image,0.8607,0.7252,0.9563
+B=1000 seed=20261208,fabric,with_good,shift_1,1,image,0.8608,0.6855,0.9607
+B=1000 seed=20261208,fabric,with_good,shift_2,1,image,0.8652,0.7156,0.9655
+B=1000 seed=20261208,fabric,with_good,shift_3,1,image,0.8718,0.6967,0.9632
+B=1000 seed=20261208,fabric,with_good,global_exposure,1,scene,0.8609,0.7048,0.9545
+B=1000 seed=20261208,fabric,with_good,spotlight,1,scene,0.8624,0.7115,0.9578
+B=1000 seed=20261208,fabric,with_good,spotlight_excl_sheet_metal,1,scene,0.8624,0.7115,0.9578
+B=1000 seed=20261208,fabric,with_good,spotlight_excl_can,1,scene,0.8624,0.7115,0.9578
+B=1000 seed=20261208,fabric,with_good,all_lighting,1,scene,0.8596,0.7073,0.9573
+B=1000 seed=20261208,fabric,with_good,spotlight - regular,1,scene,-0.0017,-0.0104,0.0207
+B=1000 seed=20261208,fabric,with_good,global_exposure - regular,1,scene,-0.0033,-0.0041,0.0101
+B=1000 seed=20261208,fabric,with_good,spotlight_excl_sheet_metal - regular,1,scene,-0.0017,-0.0104,0.0207
+B=1000 seed=20261208,fruit_jelly,bad_only,regular,1,image,0.8145,0.7314,0.9339
+B=1000 seed=20261208,fruit_jelly,bad_only,overexposed,1,image,0.8118,0.7236,0.9193
+B=1000 seed=20261208,fruit_jelly,bad_only,underexposed,1,image,0.8083,0.7188,0.9199
+B=1000 seed=20261208,fruit_jelly,bad_only,shift_1,1,image,0.8131,0.7245,0.9230
+B=1000 seed=20261208,fruit_jelly,bad_only,global_exposure,1,scene,0.8100,0.7189,0.9211
+B=1000 seed=20261208,fruit_jelly,bad_only,spotlight,1,scene,0.8131,0.7210,0.9265
+B=1000 seed=20261208,fruit_jelly,bad_only,spotlight_excl_sheet_metal,1,scene,0.8131,0.7210,0.9265
+B=1000 seed=20261208,fruit_jelly,bad_only,spotlight_excl_can,1,scene,0.8131,0.7210,0.9265
+B=1000 seed=20261208,fruit_jelly,bad_only,all_lighting,1,scene,0.8119,0.7203,0.9231
+B=1000 seed=20261208,fruit_jelly,bad_only,spotlight - regular,1,scene,-0.0014,-0.0060,0.0019
+B=1000 seed=20261208,fruit_jelly,bad_only,global_exposure - regular,1,scene,-0.0044,-0.0096,-0.0003
+B=1000 seed=20261208,fruit_jelly,bad_only,spotlight_excl_sheet_metal - regular,1,scene,-0.0014,-0.0060,0.0019
+B=1000 seed=20261208,fruit_jelly,with_good,regular,1,image,0.8192,0.7397,0.9358
+B=1000 seed=20261208,fruit_jelly,with_good,overexposed,1,image,0.8165,0.7298,0.9226
+B=1000 seed=20261208,fruit_jelly,with_good,underexposed,1,image,0.8128,0.7262,0.9223
+B=1000 seed=20261208,fruit_jelly,with_good,shift_1,1,image,0.8185,0.7325,0.9254
+B=1000 seed=20261208,fruit_jelly,with_good,global_exposure,1,scene,0.8146,0.7247,0.9259
+B=1000 seed=20261208,fruit_jelly,with_good,spotlight,1,scene,0.8185,0.7285,0.9307
+B=1000 seed=20261208,fruit_jelly,with_good,spotlight_excl_sheet_metal,1,scene,0.8185,0.7285,0.9307
+B=1000 seed=20261208,fruit_jelly,with_good,spotlight_excl_can,1,scene,0.8185,0.7285,0.9307
+B=1000 seed=20261208,fruit_jelly,with_good,all_lighting,1,scene,0.8167,0.7271,0.9283
+B=1000 seed=20261208,fruit_jelly,with_good,spotlight - regular,1,scene,-0.0007,-0.0057,0.0024
+B=1000 seed=20261208,fruit_jelly,with_good,global_exposure - regular,1,scene,-0.0046,-0.0100,-0.0007
+B=1000 seed=20261208,fruit_jelly,with_good,spotlight_excl_sheet_metal - regular,1,scene,-0.0007,-0.0057,0.0024
+B=1000 seed=20261208,rice,bad_only,regular,1,image,0.9607,0.8886,0.9825
+B=1000 seed=20261208,rice,bad_only,overexposed,1,image,0.9599,0.8723,0.9827
+B=1000 seed=20261208,rice,bad_only,underexposed,1,image,0.9581,0.8756,0.9817
+B=1000 seed=20261208,rice,bad_only,shift_1,1,image,0.9575,0.8804,0.9818
+B=1000 seed=20261208,rice,bad_only,shift_2,1,image,0.9672,0.8952,0.9867
+B=1000 seed=20261208,rice,bad_only,shift_3,1,image,0.9641,0.8959,0.9866
+B=1000 seed=20261208,rice,bad_only,global_exposure,1,scene,0.9590,0.8796,0.9832
+B=1000 seed=20261208,rice,bad_only,spotlight,1,scene,0.9629,0.8888,0.9859
+B=1000 seed=20261208,rice,bad_only,spotlight_excl_sheet_metal,1,scene,0.9629,0.8888,0.9859
+B=1000 seed=20261208,rice,bad_only,spotlight_excl_can,1,scene,0.9629,0.8888,0.9859
+B=1000 seed=20261208,rice,bad_only,all_lighting,1,scene,0.9611,0.8859,0.9845
+B=1000 seed=20261208,rice,bad_only,spotlight - regular,1,scene,0.0022,-0.0027,0.0082
+B=1000 seed=20261208,rice,bad_only,global_exposure - regular,1,scene,-0.0017,-0.0081,0.0008
+B=1000 seed=20261208,rice,bad_only,spotlight_excl_sheet_metal - regular,1,scene,0.0022,-0.0027,0.0082
+B=1000 seed=20261208,rice,with_good,regular,1,image,0.9615,0.8885,0.9837
+B=1000 seed=20261208,rice,with_good,overexposed,1,image,0.9607,0.8727,0.9838
+B=1000 seed=20261208,rice,with_good,underexposed,1,image,0.9589,0.8751,0.9830
+B=1000 seed=20261208,rice,with_good,shift_1,1,image,0.9583,0.8812,0.9829
+B=1000 seed=20261208,rice,with_good,shift_2,1,image,0.9679,0.8951,0.9877
+B=1000 seed=20261208,rice,with_good,shift_3,1,image,0.9648,0.8961,0.9875
+B=1000 seed=20261208,rice,with_good,global_exposure,1,scene,0.9598,0.8798,0.9844
+B=1000 seed=20261208,rice,with_good,spotlight,1,scene,0.9636,0.8889,0.9871
+B=1000 seed=20261208,rice,with_good,spotlight_excl_sheet_metal,1,scene,0.9636,0.8889,0.9871
+B=1000 seed=20261208,rice,with_good,spotlight_excl_can,1,scene,0.9636,0.8889,0.9871
+B=1000 seed=20261208,rice,with_good,all_lighting,1,scene,0.9619,0.8864,0.9858
+B=1000 seed=20261208,rice,with_good,spotlight - regular,1,scene,0.0021,-0.0026,0.0082
+B=1000 seed=20261208,rice,with_good,global_exposure - regular,1,scene,-0.0017,-0.0082,0.0008
+B=1000 seed=20261208,rice,with_good,spotlight_excl_sheet_metal - regular,1,scene,0.0021,-0.0026,0.0082
+B=1000 seed=20261208,sheet_metal,bad_only,regular,1,image,0.9252,0.8641,0.9605
+B=1000 seed=20261208,sheet_metal,bad_only,overexposed,1,image,0.9238,0.8609,0.9591
+B=1000 seed=20261208,sheet_metal,bad_only,underexposed,1,image,0.9271,0.8720,0.9609
+B=1000 seed=20261208,sheet_metal,bad_only,shift_1,1,image,0.9394,0.8617,0.9618
+B=1000 seed=20261208,sheet_metal,bad_only,shift_2,1,image,0.9394,0.8707,0.9600
+B=1000 seed=20261208,sheet_metal,bad_only,shift_3,1,image,0.9394,0.8635,0.9598
+B=1000 seed=20261208,sheet_metal,bad_only,global_exposure,1,scene,0.9254,0.8674,0.9575
+B=1000 seed=20261208,sheet_metal,bad_only,spotlight,1,scene,0.9394,0.8656,0.9602
+B=1000 seed=20261208,sheet_metal,bad_only,spotlight_excl_can,1,scene,0.9394,0.8656,0.9602
+B=1000 seed=20261208,sheet_metal,bad_only,all_lighting,1,scene,0.9318,0.8716,0.9554
+B=1000 seed=20261208,sheet_metal,bad_only,spotlight - regular,1,scene,0.0142,-0.0266,0.0628
+B=1000 seed=20261208,sheet_metal,bad_only,global_exposure - regular,1,scene,0.0002,-0.0024,0.0024
+B=1000 seed=20261208,sheet_metal,with_good,regular,1,image,0.9353,0.8837,0.9637
+B=1000 seed=20261208,sheet_metal,with_good,overexposed,1,image,0.9339,0.8829,0.9610
+B=1000 seed=20261208,sheet_metal,with_good,underexposed,1,image,0.9370,0.8844,0.9646
+B=1000 seed=20261208,sheet_metal,with_good,shift_1,1,image,0.9455,0.8685,0.9668
+B=1000 seed=20261208,sheet_metal,with_good,shift_2,1,image,0.9455,0.8752,0.9642
+B=1000 seed=20261208,sheet_metal,with_good,shift_3,1,image,0.9454,0.8695,0.9649
+B=1000 seed=20261208,sheet_metal,with_good,global_exposure,1,scene,0.9355,0.8847,0.9612
+B=1000 seed=20261208,sheet_metal,with_good,spotlight,1,scene,0.9454,0.8698,0.9652
+B=1000 seed=20261208,sheet_metal,with_good,spotlight_excl_can,1,scene,0.9454,0.8698,0.9652
+B=1000 seed=20261208,sheet_metal,with_good,all_lighting,1,scene,0.9399,0.8782,0.9604
+B=1000 seed=20261208,sheet_metal,with_good,spotlight - regular,1,scene,0.0101,-0.0259,0.0492
+B=1000 seed=20261208,sheet_metal,with_good,global_exposure - regular,1,scene,0.0001,-0.0021,0.0019
+B=1000 seed=20261208,vial,bad_only,regular,1,image,0.8304,0.7752,0.9102
+B=1000 seed=20261208,vial,bad_only,overexposed,1,image,0.8159,0.7616,0.9119
+B=1000 seed=20261208,vial,bad_only,underexposed,1,image,0.8309,0.7723,0.9099
+B=1000 seed=20261208,vial,bad_only,shift_1,1,image,0.8294,0.7683,0.9126
+B=1000 seed=20261208,vial,bad_only,shift_2,1,image,0.8239,0.7698,0.9085
+B=1000 seed=20261208,vial,bad_only,shift_3,1,image,0.8326,0.7728,0.9068
+B=1000 seed=20261208,vial,bad_only,shift_4,1,image,0.8224,0.7566,0.9102
+B=1000 seed=20261208,vial,bad_only,global_exposure,1,scene,0.8226,0.7694,0.9061
+B=1000 seed=20261208,vial,bad_only,spotlight,1,scene,0.8266,0.7664,0.9123
+B=1000 seed=20261208,vial,bad_only,spotlight_excl_sheet_metal,1,scene,0.8266,0.7664,0.9123
+B=1000 seed=20261208,vial,bad_only,spotlight_excl_can,1,scene,0.8266,0.7664,0.9123
+B=1000 seed=20261208,vial,bad_only,all_lighting,1,scene,0.8259,0.7685,0.9109
+B=1000 seed=20261208,vial,bad_only,spotlight - regular,1,scene,-0.0037,-0.0124,0.0045
+B=1000 seed=20261208,vial,bad_only,global_exposure - regular,1,scene,-0.0077,-0.0132,0.0012
+B=1000 seed=20261208,vial,bad_only,spotlight_excl_sheet_metal - regular,1,scene,-0.0037,-0.0124,0.0045
+B=1000 seed=20261208,vial,with_good,regular,1,image,0.8460,0.7909,0.9210
+B=1000 seed=20261208,vial,with_good,overexposed,1,image,0.8310,0.7771,0.9207
+B=1000 seed=20261208,vial,with_good,underexposed,1,image,0.8456,0.7879,0.9205
+B=1000 seed=20261208,vial,with_good,shift_1,1,image,0.8433,0.7803,0.9239
+B=1000 seed=20261208,vial,with_good,shift_2,1,image,0.8386,0.7845,0.9187
+B=1000 seed=20261208,vial,with_good,shift_3,1,image,0.8488,0.7905,0.9199
+B=1000 seed=20261208,vial,with_good,shift_4,1,image,0.8370,0.7714,0.9206
+B=1000 seed=20261208,vial,with_good,global_exposure,1,scene,0.8376,0.7837,0.9195
+B=1000 seed=20261208,vial,with_good,spotlight,1,scene,0.8414,0.7807,0.9236
+B=1000 seed=20261208,vial,with_good,spotlight_excl_sheet_metal,1,scene,0.8414,0.7807,0.9236
+B=1000 seed=20261208,vial,with_good,spotlight_excl_can,1,scene,0.8414,0.7807,0.9236
+B=1000 seed=20261208,vial,with_good,all_lighting,1,scene,0.8409,0.7832,0.9209
+B=1000 seed=20261208,vial,with_good,spotlight - regular,1,scene,-0.0046,-0.0124,0.0030
+B=1000 seed=20261208,vial,with_good,global_exposure - regular,1,scene,-0.0084,-0.0137,0.0012
+B=1000 seed=20261208,vial,with_good,spotlight_excl_sheet_metal - regular,1,scene,-0.0046,-0.0124,0.0030
+B=1000 seed=20261208,wallplugs,bad_only,regular,1,image,0.9339,0.7275,0.9897
+B=1000 seed=20261208,wallplugs,bad_only,overexposed,1,image,0.9349,0.6979,0.9887
+B=1000 seed=20261208,wallplugs,bad_only,underexposed,1,image,0.9330,0.7208,0.9895
+B=1000 seed=20261208,wallplugs,bad_only,shift_1,1,image,0.9390,0.7541,0.9860
+B=1000 seed=20261208,wallplugs,bad_only,shift_2,1,image,0.9179,0.6958,0.9817
+B=1000 seed=20261208,wallplugs,bad_only,shift_3,1,image,0.9284,0.7133,0.9827
+B=1000 seed=20261208,wallplugs,bad_only,global_exposure,1,scene,0.9340,0.7302,0.9901
+B=1000 seed=20261208,wallplugs,bad_only,spotlight,1,scene,0.9284,0.7320,0.9851
+B=1000 seed=20261208,wallplugs,bad_only,spotlight_excl_sheet_metal,1,scene,0.9284,0.7320,0.9851
+B=1000 seed=20261208,wallplugs,bad_only,spotlight_excl_can,1,scene,0.9284,0.7320,0.9851
+B=1000 seed=20261208,wallplugs,bad_only,all_lighting,1,scene,0.9253,0.7235,0.9852
+B=1000 seed=20261208,wallplugs,bad_only,spotlight - regular,1,scene,-0.0055,-0.0428,0.0124
+B=1000 seed=20261208,wallplugs,bad_only,global_exposure - regular,1,scene,0.0000,-0.0009,0.0012
+B=1000 seed=20261208,wallplugs,bad_only,spotlight_excl_sheet_metal - regular,1,scene,-0.0055,-0.0428,0.0124
+B=1000 seed=20261208,wallplugs,with_good,regular,1,image,0.9320,0.7193,0.9893
+B=1000 seed=20261208,wallplugs,with_good,overexposed,1,image,0.9331,0.6929,0.9878
+B=1000 seed=20261208,wallplugs,with_good,underexposed,1,image,0.9309,0.7158,0.9889
+B=1000 seed=20261208,wallplugs,with_good,shift_1,1,image,0.9325,0.7375,0.9842
+B=1000 seed=20261208,wallplugs,with_good,shift_2,1,image,0.9058,0.6653,0.9773
+B=1000 seed=20261208,wallplugs,with_good,shift_3,1,image,0.9216,0.7017,0.9811
+B=1000 seed=20261208,wallplugs,with_good,global_exposure,1,scene,0.9320,0.7271,0.9896
+B=1000 seed=20261208,wallplugs,with_good,spotlight,1,scene,0.9200,0.7134,0.9824
+B=1000 seed=20261208,wallplugs,with_good,spotlight_excl_sheet_metal,1,scene,0.9200,0.7134,0.9824
+B=1000 seed=20261208,wallplugs,with_good,spotlight_excl_can,1,scene,0.9200,0.7134,0.9824
+B=1000 seed=20261208,wallplugs,with_good,all_lighting,1,scene,0.9200,0.7119,0.9839
+B=1000 seed=20261208,wallplugs,with_good,spotlight - regular,1,scene,-0.0120,-0.0638,0.0056
+B=1000 seed=20261208,wallplugs,with_good,global_exposure - regular,1,scene,-0.0000,-0.0010,0.0013
+B=1000 seed=20261208,wallplugs,with_good,spotlight_excl_sheet_metal - regular,1,scene,-0.0120,-0.0638,0.0056
+B=1000 seed=20261208,walnuts,bad_only,regular,1,image,0.9055,0.7884,0.9761
+B=1000 seed=20261208,walnuts,bad_only,overexposed,1,image,0.9058,0.7866,0.9718
+B=1000 seed=20261208,walnuts,bad_only,underexposed,1,image,0.9094,0.7978,0.9768
+B=1000 seed=20261208,walnuts,bad_only,shift_1,1,image,0.8859,0.7710,0.9597
+B=1000 seed=20261208,walnuts,bad_only,shift_2,1,image,0.9098,0.7919,0.9774
+B=1000 seed=20261208,walnuts,bad_only,shift_3,1,image,0.8914,0.7639,0.9662
+B=1000 seed=20261208,walnuts,bad_only,global_exposure,1,scene,0.9076,0.7874,0.9754
+B=1000 seed=20261208,walnuts,bad_only,spotlight,1,scene,0.8945,0.7679,0.9669
+B=1000 seed=20261208,walnuts,bad_only,spotlight_excl_sheet_metal,1,scene,0.8945,0.7679,0.9669
+B=1000 seed=20261208,walnuts,bad_only,spotlight_excl_can,1,scene,0.8945,0.7679,0.9669
+B=1000 seed=20261208,walnuts,bad_only,all_lighting,1,scene,0.9003,0.7787,0.9707
+B=1000 seed=20261208,walnuts,bad_only,spotlight - regular,1,scene,-0.0109,-0.0262,-0.0037
+B=1000 seed=20261208,walnuts,bad_only,global_exposure - regular,1,scene,0.0021,0.0003,0.0057
+B=1000 seed=20261208,walnuts,bad_only,spotlight_excl_sheet_metal - regular,1,scene,-0.0109,-0.0262,-0.0037
+B=1000 seed=20261208,walnuts,with_good,regular,1,image,0.9150,0.7969,0.9812
+B=1000 seed=20261208,walnuts,with_good,overexposed,1,image,0.9154,0.8026,0.9775
+B=1000 seed=20261208,walnuts,with_good,underexposed,1,image,0.9179,0.8109,0.9815
+B=1000 seed=20261208,walnuts,with_good,shift_1,1,image,0.8930,0.7772,0.9644
+B=1000 seed=20261208,walnuts,with_good,shift_2,1,image,0.9189,0.8045,0.9814
+B=1000 seed=20261208,walnuts,with_good,shift_3,1,image,0.9005,0.7750,0.9705
+B=1000 seed=20261208,walnuts,with_good,global_exposure,1,scene,0.9166,0.7992,0.9803
+B=1000 seed=20261208,walnuts,with_good,spotlight,1,scene,0.9029,0.7801,0.9715
+B=1000 seed=20261208,walnuts,with_good,spotlight_excl_sheet_metal,1,scene,0.9029,0.7801,0.9715
+B=1000 seed=20261208,walnuts,with_good,spotlight_excl_can,1,scene,0.9029,0.7801,0.9715
+B=1000 seed=20261208,walnuts,with_good,all_lighting,1,scene,0.9092,0.7904,0.9758
+B=1000 seed=20261208,walnuts,with_good,spotlight - regular,1,scene,-0.0121,-0.0271,-0.0048
+B=1000 seed=20261208,walnuts,with_good,global_exposure - regular,1,scene,0.0016,0.0003,0.0040
+B=1000 seed=20261208,walnuts,with_good,spotlight_excl_sheet_metal - regular,1,scene,-0.0121,-0.0271,-0.0048
