@@ -57,11 +57,15 @@ def main():
                              null_hi=np.percentile(nv, 97.5), excess=obs[r][g] - nv.mean(), p_one_sided=(np.sum(nv <= obs[r][g]) + 1) / (len(nv) + 1)))
     t = pd.DataFrame(rows)
     t.insert(0, 'perm', f'n={args.perm} seed={args.seed}')
+    t['p_note'] = 'uncorrected for multiple comparisons'
     t.to_csv(args.out.with_suffix('.csv'), index=False, float_format='%.4f')
+    ref = t[(t.rule == 'oracle_cond') & (t.group == 'spotlight')].p_one_sided.iloc[0]
     lines = ['# 오라클 임계값 이득의 순열 귀무분포 (7개 범주 macro, vial 제외)\n',
              f'범주마다 조명 라벨을 정상끼리, 불량끼리 무작위로 섞어(조건별 장수 유지) 같은 오라클을 적용한 이득(ΔFPR@R95). '
              f'관측 이득이 귀무 이득보다 크게 음수여야 조명 정보가 실제로 임계값 보정에 쓸모 있다는 뜻이다. 순열 {args.perm}회, seed {args.seed}.\n',
-             '| 규칙 | 그룹 | 관측 Δ (%p) | 귀무 Δ 평균 [95% 범위] (%p) | 조명 정보에 의한 초과 이득 (%p) | 단측 p |', '|---|---|---:|---:|---:|---:|']
+             f'**p 값은 모두 다중 비교 보정 전이다.** 참고 규칙 oracle_cond(국소 조명)의 p={ref:.3f}도 다중 비교 보정 전 값이며, '
+             f'표의 {len(t)}개 검정에 Bonferroni 보정을 하면 {min(1, ref * len(t)):.2f}로 유의하지 않다. 조명 정보의 이득을 보이는 근거로 쓰지 않는다.\n',
+             '| 규칙 | 그룹 | 관측 Δ (%p) | 귀무 Δ 평균 [95% 범위] (%p) | 조명 정보에 의한 초과 이득 (%p) | 단측 p (보정 전) |', '|---|---|---:|---:|---:|---:|']
     for x in t.itertuples():
         lines.append(f'| {x.rule} | {x.group} | {x.observed*100:+.1f} | {x.null_mean*100:+.1f} [{x.null_lo*100:+.1f}, {x.null_hi*100:+.1f}] | '
                      f'{x.excess*100:+.1f} | {x.p_one_sided:.3f} |')

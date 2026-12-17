@@ -1,3 +1,5 @@
-method,label,spotlight_fpr_r95_base,spotlight_fpr_r95_method,d_spotlight_fpr_r95,d_spotlight_fpr_r95_lo,d_spotlight_fpr_r95_hi,d_spotlight_fpr_r90,d_spotlight_auroc,d_regular_fpr_r95,d_regular_segf1_badonly,d_regular_segf1_badonly_lo,d_regular_segf1_badonly_hi,d_regular_segf1_withgood,d_spotlight_segf1_withgood,fpr_goal_met,guardrail_met,verdict,d_vs_control_spotlight_fpr_r95,d_vs_control_lo,d_vs_control_hi
-control_norm,대조군 1: 이미지별 점수 정규화,0.6661,0.6767,0.0106,-0.1165,0.0993,0.0017,0.0013,0.0857,0.0000,0.0000,0.0000,0.0000,0.0000,False,True,전환,,,
-c2,C-2: 조명 인지 임계값 맵,0.6661,0.7002,0.0340,0.0000,0.1206,0.0606,-0.0013,0.0816,-0.0158,-0.0267,-0.0039,-0.0158,0.0033,False,False,전환,0.0234,-0.0566,0.1827
+method,label,retrain_status,spotlight_fpr_r95_base,spotlight_fpr_r95_method,d_spotlight_fpr_r95,d_spotlight_fpr_r95_lo,d_spotlight_fpr_r95_hi,d_spotlight_fpr_r90,d_spotlight_auroc,d_regular_fpr_r95,d_regular_segf1_badonly,d_regular_segf1_badonly_lo,d_regular_segf1_badonly_hi,d_regular_segf1_withgood,d_spotlight_segf1_withgood,fpr_goal_met,guardrail_met,verdict,d_vs_control_spotlight_fpr_r95,d_vs_control_lo,d_vs_control_hi
+control_norm,대조군 1: 이미지별 점수 정규화,–,0.6661,0.6767,0.0106,-0.1165,0.0993,0.0017,0.0013,0.0857,0.0000,0.0000,0.0000,0.0000,0.0000,False,True,전환,,,
+c2,C-2: 조명 인지 임계값 맵,–,0.6661,0.7002,0.0340,0.0000,0.1206,0.0606,-0.0013,0.0816,-0.0158,-0.0267,-0.0039,-0.0158,0.0033,False,False,전환,0.0234,-0.0566,0.1827
+globalaug,대조군 2: 전역 밝기 증강 (예산 일치),완료 (8/8),0.6661,0.6130,-0.0531,-0.1233,0.0599,-0.0174,0.0100,-0.0486,0.0033,-0.0014,0.0110,0.0034,0.0005,False,True,전환,,,
+spotlightaug,A v1: 스포트라이트 증강,완료 (8/8),0.6661,0.6191,-0.0471,-0.1103,0.0424,-0.0523,0.0042,0.0244,0.0043,-0.0004,0.0121,0.0044,0.0045,False,True,전환,0.0060,-0.1082,0.1056

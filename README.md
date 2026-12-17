@@ -26,6 +26,7 @@ configs/     재현 설정 (bad-only / 정상 이미지 포함)
 eval/        새 평가 코드 (고정 검출률 오탐지율, 조명별 AUROC, 부트스트랩 CI; 2단계)
 scripts/     실행 스크립트
 results/     작은 표(csv/md)와 실행 로그만
+demo/        시연 그림과 백업 영상 (scripts/demo.py로 생성)
 ```
 
 ## 원본 대비 변경 사항
@@ -188,6 +189,39 @@ AUROC는 유지, FPR만 증가 → C 먼저
 - **A+C**: A v1 메모리 뱅크로 C-2 β를 다시 피팅한다(같은 합성 세트, 같은 기준).
 
 **판정 기준**: 국소 조명 그룹 ΔFPR@R95(7개 범주 macro, 기준선 대비 paired) ≤ −10%p 그리고 regular SegF1 bad-only Δ ≥ −1pt이면 계속, 아니면 분석 논문으로 전환한다. 정상 포함 SegF1은 모니터링만 한다.
+
+### 판정 결과
+
+A v1과 전역 밝기 대조군 재학습은 8개 범주 모두 끝났다(2026-12-16). 사전 등록 기준을 만족한 방법은 없다: [results/verdict_table.md](results/verdict_table.md), 범주별 수치는 [results/retrain_by_category.md](results/retrain_by_category.md).
+
+### 오라클 임계값의 순열 검정 (`python -m eval.oracle_null`, [results/oracle_null.md](results/oracle_null.md))
+
+조명별 오라클 임계값의 이득은 조명 라벨을 무작위로 섞었을 때와 비슷하다(주 규칙 p=0.433, 0.452). 참고 규칙(조건 안 recall 0.95)의 국소 조명 **p=0.043은 다중 비교 보정 전 값이다.** 표의 8개 검정에 Bonferroni 보정을 하면 0.34로 유의하지 않으므로, 조명 정보의 이득을 보이는 근거로 쓰지 않는다.
+
+## 시연 (`scripts/demo.py`)
+
+같은 scene의 정상 이미지를 regular와 국소 조명으로 비교한다. 원본, anomaly map, 이미지 점수, 범주별 고정 임계값(FPR@R95)을 보여 준다.
+
+```bash
+# 모델을 바로 실행 (GPU, DINOv3 가중치, superadd/models/의 메모리 뱅크 필요)
+python scripts/demo.py --live
+# 저장된 맵 사용 (위 extract_superadd.py의 출력, 다른 위치면 --maps로 지정)
+python scripts/demo.py --maps superadd/outputs/maps_split
+# 백업 영상까지 생성 (ffmpeg, 한글 글꼴 fonts-noto-cjk 필요)
+python scripts/demo.py --video
+# 다른 쌍: 범주:scene:조명
+python scripts/demo.py --live --pairs wallplugs:3:shift_2
+```
+
+| 쌍 (정상 이미지) | 고정 임계값 | regular 점수 | 국소 조명 점수 |
+|---|---:|---:|---:|
+| wallplugs 001, regular / shift_2 | 0.825 | 0.790 (정상 판정) | 1.126 (오탐) |
+| walnuts 001, regular / shift_1 | 0.822 | 0.797 (정상 판정) | 1.066 (오탐) |
+| walnuts 009, regular / shift_1 | 0.822 | 0.788 (정상 판정) | 1.007 (오탐) |
+
+- 그림: [`demo/figures/`](demo/figures/), 백업 영상(2분 17초, 자막 포함, 음성 없음): [`demo/backup_video.mp4`](demo/backup_video.mp4)
+- **설명용으로 고른 사례다.** 두 범주 모두 regular 정상 이미지의 70%도 같은 임계값에서 오탐이다. 결론은 7개 범주 macro 수치로 낸다.
+- `demo/`의 제품 이미지는 [MVTec AD 2](https://www.mvtec.com/company/research/datasets/mvtec-ad-2) (MVTec Software GmbH, [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/))를 축소하고 맵과 글자를 더한 것이며, 같은 라이선스를 따른다.
 
 ## 평가 규칙
 
