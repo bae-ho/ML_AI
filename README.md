@@ -203,14 +203,15 @@ A v1과 전역 밝기 대조군 재학습은 8개 범주 모두 끝났다(2026-1
 같은 scene의 정상 이미지를 regular와 국소 조명으로 비교한다. 원본, anomaly map, 이미지 점수, 범주별 고정 임계값(FPR@R95)을 보여 준다.
 
 ```bash
-# 모델을 바로 실행 (GPU, DINOv3 가중치, superadd/models/의 메모리 뱅크 필요)
-python scripts/demo.py --live
-# 저장된 맵 사용 (위 extract_superadd.py의 출력, 다른 위치면 --maps로 지정)
-python scripts/demo.py --maps superadd/outputs/maps_split
+# 모델을 바로 실행 (GPU, DINOv3 가중치, superadd/models/의 메모리 뱅크 필요; RTX 4090에서 약 33초)
+# --out을 빼면 저장소의 demo/figures/를 덮어쓴다
+CUDA_VISIBLE_DEVICES=1 python scripts/demo.py --live --out /tmp/demo
+# 저장된 맵 사용 (모델 없이 몇 초; extract_superadd.py로 뽑은 맵의 위치를 --maps로 지정)
+python scripts/demo.py --maps ../analysis_lighting/maps/superadd --out /tmp/demo
 # 백업 영상까지 생성 (ffmpeg, 한글 글꼴 fonts-noto-cjk 필요)
-python scripts/demo.py --video
+python scripts/demo.py --maps ../analysis_lighting/maps/superadd --video
 # 다른 쌍: 범주:scene:조명
-python scripts/demo.py --live --pairs wallplugs:3:shift_2
+CUDA_VISIBLE_DEVICES=1 python scripts/demo.py --live --out /tmp/demo --pairs wallplugs:3:shift_2
 ```
 
 | 쌍 (정상 이미지) | 고정 임계값 | regular 점수 | 국소 조명 점수 |
