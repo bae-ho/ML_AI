@@ -47,19 +47,31 @@ def set_font():
     plt.rcParams['axes.unicode_minus'] = False
 
 
-def live_maps(items):
-    """Run the trained baseline on the demo images; returns {(category, stem): map}."""
+def log(msg):
+    print(msg, flush=True)
+
+
+def verdict_line(cat, stem, score, thr, table):
+    return (f"{cat:10s} {stem:14s} score {score:.3f}  threshold {thr:.3f}  -> "
+            f"{'불량 판정 (오탐)' if score >= thr else '정상 판정'}   [results table {table:.3f}]")
+
+
+def live_maps(items, on_map):
+    """Run the trained baseline on the demo images; returns {(category, stem): map}.
+    on_map(cat, stem, map) is called as soon as each map is ready (prints its score and verdict)."""
     os.environ.setdefault('SUPERADD_CONFIG', str(ROOT / 'configs/superadd_test_public_withgood.json'))
     sys.path[:0] = [str(ROOT / 'superadd/utils'), str(ROOT / 'superadd/tracks/industrial/src')]
     from torchvision import transforms
     from industrial.dataset import MVTecAD2Dataset
     from industrial.model import SuperADD
     from industrial.paths import get_dataset_path, get_model_path
-    out = {}
-    for cat in dict.fromkeys(c for c, _ in items):
+    out, cats = {}, list(dict.fromkeys(c for c, _ in items))
+    n = 2 * len(cats)
+    for k, cat in enumerate(cats):
         want = {s for c, s in items if c == cat}
-        print(f'[live] loading memory bank: {cat}', flush=True)
+        log(f'[{2 * k + 1}/{n}] {cat}: 모델 로딩 중… (DINOv3 가중치와 메모리 뱅크)')
         model = SuperADD.from_disk(get_model_path(cat))
+        log(f'[{2 * k + 2}/{n}] {cat}: 추론 중… (사진 {len(want)}장)')
         data = MVTecAD2Dataset(get_dataset_path('mvtec_ad_2'), cat, 'test_public', transform=transforms.ToTensor())
         for i in range(len(data)):
             if len(want) == 0:
@@ -68,6 +80,7 @@ def live_maps(items):
             p = Path(sample.image_path)
             if p.parent.name == 'good' and p.stem in want:
                 out[cat, p.stem] = model.predict(sample.image)[0].astype(np.float16).astype(np.float32)
+                on_map(cat, p.stem, out[cat, p.stem])
                 want.discard(p.stem)
         del model
     return out
@@ -77,11 +90,23 @@ def load_pairs(args):
     scores = pd.read_csv(ROOT / 'results/superadd_image_scores.csv')
     specs = [(c, int(s), l) for c, s, l in (p.split(':') for p in args.pairs)]
     items = [(c, f'{s:03d}_{x}') for c, s, l in specs for x in ('regular', l)]
-    live = live_maps(items) if args.live else {}
+    thrs, tables = {}, {}
+    for cat in dict.fromkeys(c for c, _, _ in specs):
+        d = scores[scores.category == cat]
+        thrs[cat] = threshold_at_recall(d[d.label == 'bad'].score.to_numpy(float), 0.95)
+        tables[cat] = d[d.label == 'good'].set_index('stem').score.astype(float)
+    shown = set()
+
+    def on_map(cat, stem, amap):
+        log(verdict_line(cat, stem, float(amap.max()), thrs[cat], tables[cat][stem]))
+        shown.add((cat, stem))
+
+    live = live_maps(items, on_map) if args.live else {}
+    if args.live:
+        log('그림 저장 중…')
     pairs = []
     for cat, scene, light in specs:
-        d = scores[scores.category == cat]
-        thr = threshold_at_recall(d[d.label == 'bad'].score.to_numpy(float), 0.95)
+        thr = thrs[cat]
         shots = []
         for x in ('regular', light):
             stem = f'{scene:03d}_{x}'
@@ -93,11 +118,10 @@ def load_pairs(args):
                 sys.exit(f'map not found: {f}\nextract it with scripts/extract_superadd.py, or use --live')
             amap = live[cat, stem] if args.live else np.load(f).astype(np.float32)
             score = float(amap.max())
-            table = float(d[(d.label == 'good') & (d.stem == stem)].score.iloc[0])
             shots.append(dict(lighting=x, img=cv2.resize(cv2.cvtColor(img, cv2.COLOR_BGR2RGB), amap.shape[::-1], interpolation=cv2.INTER_AREA),
                               map=amap, score=score, flagged=score >= thr))
-            print(f"{cat:10s} {stem:14s} score {score:.3f}  threshold {thr:.3f}  -> "
-                  f"{'불량 판정 (오탐)' if score >= thr else '정상 판정'}   [results table {table:.3f}]")
+            if (cat, stem) not in shown:  # saved maps: print here; live: printed as soon as inferred
+                log(verdict_line(cat, stem, score, thr, tables[cat][stem]))
         pairs.append(dict(cat=cat, scene=scene, light=light, thr=thr, shots=shots))
     return pairs
 
@@ -256,7 +280,7 @@ def main():
     for p in pairs:
         f = args.out / 'figures' / f"{p['cat']}_{p['scene']:03d}_regular_vs_{p['light']}.png"
         pair_figure(p, f)
-        print(f'wrote {f}')
+        log(f'wrote {f}')
     if args.video:
         video(pairs, args.out / 'backup_video.mp4')
 

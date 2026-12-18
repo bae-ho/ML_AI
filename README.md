@@ -202,6 +202,15 @@ A v1과 전역 밝기 대조군 재학습은 8개 범주 모두 끝났다(2026-1
 
 같은 scene의 정상 이미지를 regular와 국소 조명으로 비교한다. 원본, anomaly map, 이미지 점수, 범주별 고정 임계값(FPR@R95)을 보여 준다.
 
+발표용 스크립트 (conda 환경 MVTecAD2 활성화, GPU 확인, 실행 후 eog로 그림 열기):
+
+```bash
+scripts/run_demo.sh         # 라이브: GPU 1에서 추론, 약 33초, 진행 상황과 사진별 점수를 바로 출력
+scripts/run_demo_saved.sh   # 대체: 저장된 맵으로 같은 그림, 약 2초
+```
+
+직접 실행할 때:
+
 ```bash
 # 모델을 바로 실행 (GPU, DINOv3 가중치, superadd/models/의 메모리 뱅크 필요; RTX 4090에서 약 33초)
 # --out을 빼면 저장소의 demo/figures/를 덮어쓴다
