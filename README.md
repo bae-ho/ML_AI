@@ -87,7 +87,8 @@ git diff --stat results/                                 # 아무것도 나오�
 2026-12-21에 새 폴더에 clone해 확인했다. 위 pip 방법과 `environment.yml` 환경(설치 약 9분, 7.7 GB) 모두에서 `baseline_table.csv`와 `.md`가 커밋된 파일과 바이트까지 같았다. `requirements-lock.txt`와 uv 방법은 이번에 확인하지 않았다.
 
 같은 방법으로 다시 만들 수 있는 표: `eval.same_category`, `eval.segf1_table`, `eval.compare`, `eval.verdict`, `eval.oracle_threshold`, `eval.oracle_null`, 그리고 `scripts/make_paper_numbers.py`(논문 수치 묶음 [results/paper_numbers.md](results/paper_numbers.md)).
-저장된 맵과 데이터셋이 필요한 것: `eval.image_scores`, `eval.pixel_counts`, `eval.pixel_auroc`, `eval.spotlight_peak`, `eval.spotlight_zones`, `scripts/make_figure1.py`.
+`scripts/make_review_response.py`도 csv만으로 되지만 matplotlib, opencv, torch가 더 필요하다.
+저장된 맵과 데이터셋이 필요한 것: `eval.image_scores`, `eval.topk_scores`, `eval.pixel_counts`, `eval.pixel_auroc`, `eval.spotlight_peak`, `eval.spotlight_zones`, `scripts/make_figure1.py`.
 GPU가 필요한 것: 아래 기준선 재현, `scripts/extract_superadd.py`, 재학습, `scripts/measure_efficiency.py`.
 
 ### 시드, 환경, 설정 파일
@@ -325,6 +326,24 @@ python scripts/make_figure1_en.py  # 논문용 영어판 (5.5×3.3인치) → re
 **5. 새 오탐만.** 같은 scene의 regular 점수 < 임계값 ≤ 국소 조명 점수인 정상 이미지(scene × shift)만 고른다. 비교용으로 regular와 국소 조명 모두 오탐인 이미지도 같은 방법으로 계산한다. 세 구역(N = 16), 무작위 기대값, 거리는 Figure 1 보강의 정의와 코드를 그대로 쓴다. 이미지 수가 적으므로 이미지를 모두 합친 값도 함께 적는다.
 
 **6. vial 포함·기타.** 판정 표를 같은 기준으로 8개 범주 macro로 다시 만든다(참고용, 판정은 바꾸지 않는다). vial 결정 시점은 커밋과 파일 날짜로 정리한다. 증강 세부는 코드와 저장된 설정에서 옮기고, 실제로 적용된 세기 분포는 증강 난수(시드 0)를 이미지 없이 다시 돌려 계산한다.
+
+### 리뷰 대응 결과 ([results/review_response.md](results/review_response.md))
+
+모두 탐색 분석(리뷰 대응)이며 판정은 바뀌지 않는다. 7개 범주 macro, 괄호는 95% CI.
+
+- **recall:** 공통 R95 임계값에서 실제 recall은 regular 88.6%, 국소 조명 98.7%다. 기존 CI는 처음부터 매 반복 임계값을 재적합한 것이었고, 국소 − 전역 노출 ΔFPR@R95는 +9.7 [+1.2, +23.0]%p다. recall 0.80~0.99의 모든 지점에서 국소 조명의 FPR이 높다.
+- **집계 방식:** 최댓값을 상위 0.1%, 1% 픽셀 평균으로 바꿔도 국소 − regular ΔFPR@R95는 +19.0 [+11.4, +34.6], +27.1 [+14.1, +39.4]%p다. 상위 0.1%에서는 ΔAUROC도 −6.1 [−11.6, −0.5]%p로 떨어지므로, 위의 "AUROC는 유지"는 최댓값 점수에서 하락을 확인하지 못했다는 뜻으로 읽어야 한다.
+- **배포형 임계값:** `threshold.txt`를 쓰면 FPR이 regular 7.5%에서 국소 조명 39.8%로 는다. vial은 모든 조명에서 100%다. scene 분리 보정에서는 +12.4 [+4.8, +25.0]%p다.
+- **오라클 순열:** scene 안에서 섞어도 두 주 규칙의 초과 이득은 유의하지 않다(p = 0.245, 0.212). 보조 평가의 보정 p가 경계(0.067, 0.026)라서 "이득이 없다"가 아니라 "이득을 확인하지 못했다"로 쓴다.
+- **새 오탐:** 31장(15 scene). 최댓값이 regular와 같은 곳(16 px 이내)인 것은 1장뿐이다. 스포트라이트 영역이 있는 이미지는 15장뿐이라 영역에 몰리는지는 결론을 낼 수 없다.
+- **vial:** 8개 범주에서도 네 방법의 판정은 같다. vial 제외는 vial 기준선 오탐을 본 뒤에 정해졌다(보고서 6.2절).
+
+계산 뒤에 추가한 것은 오라클 순열의 보정 확인 하나다.
+
+```bash
+python -m eval.topk_scores              # 저장된 맵 필요 → results/topk_image_scores.csv
+python scripts/make_review_response.py  # 저장된 csv만 필요 → results/review_response.md, review_response_recall_curve.png
+```
 
 ## 시연 (`scripts/demo.py`)
 
