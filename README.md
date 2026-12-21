@@ -84,6 +84,8 @@ python -m eval.baseline_table                            # → results/baseline_
 git diff --stat results/                                 # 아무것도 나오지 않으면 커밋된 표와 같다
 ```
 
+2026-12-21에 새 폴더에 clone해 확인했다. 위 pip 방법과 `environment.yml` 환경(설치 약 9분, 7.7 GB) 모두에서 `baseline_table.csv`와 `.md`가 커밋된 파일과 바이트까지 같았다. `requirements-lock.txt`와 uv 방법은 이번에 확인하지 않았다.
+
 같은 방법으로 다시 만들 수 있는 표: `eval.same_category`, `eval.segf1_table`, `eval.compare`, `eval.verdict`, `eval.oracle_threshold`, `eval.oracle_null`, 그리고 `scripts/make_paper_numbers.py`(논문 수치 묶음 [results/paper_numbers.md](results/paper_numbers.md)).
 저장된 맵과 데이터셋이 필요한 것: `eval.image_scores`, `eval.pixel_counts`, `eval.pixel_auroc`, `eval.spotlight_peak`, `eval.spotlight_zones`, `scripts/make_figure1.py`.
 GPU가 필요한 것: 아래 기준선 재현, `scripts/extract_superadd.py`, 재학습, `scripts/measure_efficiency.py`.
