@@ -214,6 +214,15 @@ A v1과 전역 밝기 대조군 재학습은 8개 범주 모두 끝났다(2026-1
 - **민감도**: 기준 1.1과 1.5, 그리고 양방향(R ≥ 1.25 또는 R ≤ 0.8).
 - **그림 예시 선택 규칙**: sheet_metal(두 번째 링 조명)과 vial을 뺀 오탐 이미지 중 영역 면적이 5~50%인 것에서, 점수/임계값이 가장 큰 순서로 서로 다른 범주에서 영역 안 2장, 영역 밖 1장.
 
+**결과** ([results/figure1.md](results/figure1.md), [figure1.pdf](results/figure1.pdf)): 7개 범주 macro 관측 7.9% [2.4, 15.1], 무작위 기대 4.0%, 차이 +4.0%p [−1.5, +11.4]. 최댓값이 스포트라이트 영역에 몰린다는 근거는 없다. 7개 범주 167장 중 96장은 1.25배를 넘는 영역이 아예 없어, 이 정의로 답할 수 있는 범위도 좁다.
+
+계산 후 조정한 것은 그림 예시 하나다. "영역 안" 조건을 만족하는 범주가 can뿐이어서 영역 안 1장(can), 밖 2장(walnuts, wallplugs)을 썼다. 영역 정의와 집계는 바꾸지 않았다.
+
+```bash
+python -m eval.spotlight_peak      # 저장된 맵만 사용 → results/figure1_images.csv, figure1_summary.csv
+python scripts/make_figure1.py     # → results/figure1.pdf, .png, .md
+```
+
 ## 시연 (`scripts/demo.py`)
 
 같은 scene의 정상 이미지를 regular와 국소 조명으로 비교한다. 원본, anomaly map, 이미지 점수, 범주별 고정 임계값(FPR@R95)을 보여 준다.
