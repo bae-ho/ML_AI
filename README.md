@@ -102,7 +102,7 @@ GPU가 필요한 것: 아래 기준선 재현, `scripts/extract_superadd.py`, �
 | 기준선 설정 | [`configs/superadd_test_public_badonly.json`](configs/superadd_test_public_badonly.json) (논문 설정), [`..._withgood.json`](configs/superadd_test_public_withgood.json) (정상 포함) |
 | 방법 설정 | [`configs/superadd_spotlightaug.json`](configs/superadd_spotlightaug.json) (A v1), [`configs/superadd_globalaug.json`](configs/superadd_globalaug.json) (대조군 2), [`configs/c2_beta_baseline.json`](configs/c2_beta_baseline.json) (C-2 β) |
 | 설정 선택 | 환경변수 `SUPERADD_CONFIG` |
-| 체크섬 | [`results/SHA256SUMS`](results/SHA256SUMS): 주요 csv, 환경 파일, 설정 파일. 저장소 루트에서 `sha256sum -c results/SHA256SUMS` |
+| 체크섬 | [`results/SHA256SUMS`](results/SHA256SUMS): 주요 csv, 환경 파일, 설정 파일, 리뷰 대응 산출물과 코드, 요약 PDF와 생성 스크립트. 저장소 루트에서 `sha256sum -c results/SHA256SUMS` |
 
 `industrial` 패키지를 다른 SuperADD 폴더에서 이미 editable로 설치했다면 그쪽 코드가 실행된다. `pip list --editable`로 이 저장소의 `superadd/`를 가리키는지 확인하거나, `PYTHONPATH=superadd/utils:superadd/tracks/industrial/src`를 앞에 붙인다.
 
