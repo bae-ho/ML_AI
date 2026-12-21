@@ -34,6 +34,7 @@ maps/
 results/*
 !results/*.csv
 !results/*.md
+!results/SHA256SUMS
 !results/logs/
 results/logs/*
 !results/logs/*.log

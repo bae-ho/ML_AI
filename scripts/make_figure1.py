@@ -1,6 +1,6 @@
 """EXPLORATORY (not pre-registered) Figure 1 and results/figure1.md, from the output of eval.spotlight_peak.
 
-Usage (repo root): python -m eval.spotlight_peak && python scripts/make_figure1.py
+Usage (repo root): python -m eval.spotlight_peak && python -m eval.spotlight_zones && python scripts/make_figure1.py
 Writes results/figure1.pdf, results/figure1.png and results/figure1.md. Greyscale-safe: marks differ by
 lightness, hatch and shape, not by hue.
 """
@@ -115,7 +115,7 @@ def figure(df, s, args):
              '† 스포트라이트가 아니라 두 번째 링 조명.\n이미지: MVTec AD 2 (CC BY-NC-SA 4.0), 크기 조정·표시 추가.',
              fontsize=7, color=GREY, linespacing=1.5)
     for ext in ('pdf', 'png'):
-        fig.savefig(ROOT / f'results/figure1.{ext}', dpi=300)
+        fig.savefig(ROOT / f'results/figure1.{ext}', dpi=300, metadata={'CreationDate': None} if ext == 'pdf' else None)
     plt.close(fig)
     return ex
 
@@ -143,7 +143,66 @@ def table(s, df, rule, subset, scopes):
     return '\n'.join(out)
 
 
-def markdown(s, df, ex):
+ZONE = {'inside': '영역 안', 'band': '경계 띠', 'outside': '그 밖'}
+
+
+def zcell(z, table, subset, scope, m, nd=1, scale=100, signed=False):
+    r = z[(z.table == table) & (z.subset == subset) & (z.scope == scope) & (z.measure == m)].iloc[0]
+    v, lo, hi = (round(x * scale, nd) + 0.0 for x in (r.value, r.lo, r.hi))
+    p = '+' if signed else ''
+    return f'{v:{p}.{nd}f} [{lo:{p}.{nd}f}, {hi:{p}.{nd}f}]'
+
+
+def zval(z, table, subset, scope, m, nd=1, scale=100):
+    r = z[(z.table == table) & (z.subset == subset) & (z.scope == scope) & (z.measure == m)].iloc[0]
+    return f'{round(r.value * scale, nd) + 0.0:.{nd}f}'
+
+
+def zone_table(z, zi, subset, n=16):
+    """Observed / expected share of the three zones; images without a region only counted."""
+    g = zi[zi.lighting.str.startswith('shift')]
+    g = g if subset == 'all' else g[g.false_alarm == (subset == 'false_alarm')]
+    out = ['| 범주 | 전체 이미지 | 영역 없음 | 영역 있음 | ' + ' | '.join(f'{v}: 관측 / 기대 (%)' for v in ZONE.values()) + ' |',
+           '|---|---:|---:|---:|---:|---:|---:|']
+    have = z[(z.table == 'zones') & (z.subset == subset)]
+    for c in MACRO + ['macro', 'vial']:
+        k = g[g.category.isin(MACRO)] if c == 'macro' else g[g.category == c]
+        n1 = int(k.has_region.sum())
+        cells = ['–'] * 3
+        if (have.scope == c).any():
+            cells = [f"{zcell(z, 'zones', subset, c, f'{q}_{n}')} / {zval(z, 'zones', subset, c, f'area_{q}_{n}')}" for q in ZONE]
+        cats = int(have[have.scope == c].n_categories.iloc[0]) if (have.scope == c).any() else 0
+        name = f'**macro ({cats}개 범주)**' if c == 'macro' else c + (' †' if c == 'sheet_metal' else '')
+        out.append(f'| {name} | {len(k)} | {len(k) - n1} | {n1} | ' + ' | '.join(cells) + ' |')
+    return '\n'.join(out)
+
+
+def distance_table(z, table, subset):
+    out = ['| 범주 | n | 거리 중앙값 (맵 px) | 무작위 위치 거리 (px) | 16 px 이내 (%) | 무작위 기대 (%) | regular 맵에서의 백분위 (중앙값) |',
+           '|---|---:|---:|---:|---:|---:|---:|']
+    t = z[(z.table == table) & (z.subset == subset)]
+    for c in MACRO + ['macro', 'vial']:
+        k = t[t.scope == c]
+        if k.empty:
+            out.append(f'| {c} | 0 | – | – | – | – | – |')
+            continue
+        a = (z, table, subset, c)
+        name = f'**macro ({k.n_categories.iloc[0]}개 범주)**' if c == 'macro' else c + (' †' if c == 'sheet_metal' else '')
+        out.append(f"| {name} | {k.n_images.iloc[0]} | {zcell(*a, 'dist_px', scale=1)} | {zval(*a, 'random_dist_px', scale=1)} | "
+                   f"{zcell(*a, 'near')} | {zval(*a, 'random_near')} | {zcell(*a, 'reg_percentile', scale=1)} |")
+    return '\n'.join(out)
+
+
+def zone_sensitivity(z):
+    out = ['| N (맵 px) | ' + ' | '.join(f'{v}: 관측 / 기대 (%)' for v in ZONE.values()) + ' | 경계 띠 관측 − 기대 (%p) |', '|---:|---:|---:|---:|---:|']
+    for n in (8, 16, 32):
+        a = (z, 'zones', 'all', 'macro')
+        out.append(f"| {n}{' (주)' if n == 16 else ''} | " + ' | '.join(f"{zcell(*a, f'{q}_{n}')} / {zval(*a, f'area_{q}_{n}')}" for q in ZONE)
+                   + f" | {zcell(*a, f'diff_band_{n}', signed=True)} |")
+    return '\n'.join(out)
+
+
+def markdown(s, df, ex, z, zi):
     m = s[s.scope == 'macro7'].set_index(['rule', 'subset'])
     a, f, n, lo = (m.loc[k] for k in [('main', 'all'), ('main', 'false_alarm'), ('main', 'no_false_alarm'), ('ge1.1', 'all')])
     d7 = df[df.category.isin(MACRO)]
@@ -153,6 +212,9 @@ def markdown(s, df, ex):
     for k, label in names.items():
         r = m.loc[(k, 'all')]
         sens.append(f"| {label} | {cell(r, 'hit')} | {r['area'] * 100:.1f} | {cell(r, 'diff', True)} | {cell(r, 'diff_reg', True)} |")
+    zm, zc = (z, 'zones', 'all', 'macro'), (z, 'zones', 'all', 'can')
+    dm, gm, gap = (z, 'distance', 'all', 'macro'), (z, 'distance_global', 'all', 'macro'), (z, 'distance_gap', 'all', 'macro')
+    zd = lambda c: (z, 'distance', 'all', c)
     picks = ', '.join(f"{r.category} {r.stem}({'안' if r.hit_main == 1 else '밖'})" for r in ex.itertuples())
     return f'''# 탐색 분석 (사전 등록 밖): 최댓값 위치와 스포트라이트 영역 (Figure 1)
 
@@ -185,6 +247,51 @@ can과 wallplugs는 모든 이미지가 오탐이라 이 표의 macro에서 빠�
 
 {chr(10).join(sens)}
 
+# 보강 (탐색 분석): 영역 안 / 경계 띠 / 그 밖, 그리고 regular 최댓값과의 거리
+
+정의는 계산 전에 README에 고정했다(커밋 `d91fe08`). 다만 위의 결과는 이미 본 뒤에 정한 분석이다. 영역 정의(1.25배)는 그대로이고, 경계 띠는 영역 바깥 **N = 16 맵 픽셀**(원본 64 px, 흐림의 1σ) 이내다.
+
+- **최댓값은 대부분 영역 안도 경계도 아닌 다른 곳에 있다.** 영역이 있는 71장(4개 범주 macro)에서 영역 안 {zval(*zm, 'inside_16')}%(기대 {zval(*zm, 'area_inside_16')}%), 경계 띠 {zval(*zm, 'band_16')}%(기대 {zval(*zm, 'area_band_16')}%), 그 밖 {zval(*zm, 'outside_16')}%(기대 {zval(*zm, 'area_outside_16')}%). 세 구역 모두 기대와의 차이의 CI가 0을 포함한다. can만 영역 안이 기대보다 많고({zcell(*zc, 'diff_inside_16', signed=True)}%p), 경계 띠에 몰리는 범주는 없다.
+- **국소 조명에서는 최댓값의 위치가 옮겨 간다.** regular 최댓값과의 거리 중앙값은 국소 조명 {zcell(*dm, 'dist_px', scale=1)}px, 전역 노출 {zcell(*gm, 'dist_px', scale=1)}px이고, 차이는 {zcell(*gap, 'dist_px', scale=1, signed=True)}px이다. 16 px 이내에 머문 비율은 {zval(*dm, 'near')}% 대 {zval(*gm, 'near')}%(차이 {zcell(*gap, 'near', signed=True)}%p)이다.
+- **범주가 둘로 나뉜다.** can, wallplugs, walnuts에서는 국소 조명 최댓값이 regular 맵에서 평범하던 곳(백분위 중앙값 {zval(*zd('walnuts'), 'reg_percentile', 0, 1)}~{zval(*zd('wallplugs'), 'reg_percentile', 0, 1)})에 새로 생긴다. fabric, fruit_jelly, rice, sheet_metal에서는 원래도 높던 곳(백분위 약 100)에 남는다. 즉 전자의 오탐은 "원래 튀던 곳"으로 설명되지 않는다. 새 위치는 대체로 1.25배 이상 밝아진 곳도 아니므로, 그 원인(그림자, 대비 변화 등)은 이 분석으로 알 수 없다.
+- **한계:** 영역이 있는 이미지는 4개 범주 71장뿐이고, 오탐이 아니면서 영역이 있는 이미지는 sheet_metal 11장뿐이라 오탐/비오탐의 구역 비교는 할 수 없다. 오탐 표의 경계 띠 macro 27.4%는 sheet_metal 1장이 만든 값이다.
+
+## 세 구역 (영역이 있는 이미지만, N = 16)
+
+{zone_table(z, zi, 'all')}
+
+macro는 영역이 있는 이미지가 하나라도 있는 범주의 평균이다. 위쪽 표(영역 없는 이미지를 0%로 포함)와 분모가 다르므로 "영역 안" 수치도 다르다.
+
+### 오탐 이미지
+
+{zone_table(z, zi, 'false_alarm')}
+
+### 오탐이 아닌 이미지
+
+{zone_table(z, zi, 'no_false_alarm')}
+
+### N에 대한 민감도 (macro)
+
+{zone_sensitivity(z)}
+
+## regular 최댓값과 국소 조명 최댓값의 거리 (모든 이미지)
+
+{distance_table(z, 'distance', 'all')}
+
+백분위 = 국소 조명 최댓값 위치에서 regular 맵 값이 그 맵에서 차지하는 순위(100 = regular에서도 가장 높은 곳).
+
+### 비교: regular 최댓값과 전역 노출(over/underexposed) 최댓값의 거리
+
+{distance_table(z, 'distance_global', 'all')}
+
+### 오탐 이미지
+
+{distance_table(z, 'distance', 'false_alarm')}
+
+### 오탐이 아닌 이미지
+
+{distance_table(z, 'distance', 'no_false_alarm')}
+
 ## 참고
 
 - **무작위 기대** = 영역의 면적 비율. **regular 위치 참고값** = 같은 scene의 regular 맵 최댓값이 그 영역 안에 있는 비율.
@@ -192,8 +299,8 @@ can과 wallplugs는 모든 이미지가 오탐이라 이 표의 macro에서 빠�
 - 해당 이미지가 없는 재표집은 그 범주를 빼고 macro를 평균한다(오탐 표의 sheet_metal은 1장, fruit_jelly는 2장).
 - † sheet_metal의 shift는 스포트라이트가 아니라 두 번째 링 조명.
 - 그림 예시: {picks}. 규칙은 "영역 안 2장, 밖 1장"이었으나 조건을 만족하는 "영역 안" 범주가 can뿐이어서, 남은 자리는 같은 순서로 다음 "영역 밖" 범주에서 골랐다(계산 후 조정).
-- 이미지별 값: [figure1_images.csv](figure1_images.csv), 집계: [figure1_summary.csv](figure1_summary.csv), 벡터 그림: [figure1.pdf](figure1.pdf). 그림 속 제품 이미지는 MVTec AD 2 (CC BY-NC-SA 4.0)이다.
-- 재현: `python -m eval.spotlight_peak && python scripts/make_figure1.py`
+- 이미지별 값: [figure1_images.csv](figure1_images.csv), 집계: [figure1_summary.csv](figure1_summary.csv), 보강: [figure1_zones_images.csv](figure1_zones_images.csv), [figure1_zones_summary.csv](figure1_zones_summary.csv), 벡터 그림: [figure1.pdf](figure1.pdf). 그림 속 제품 이미지는 MVTec AD 2 (CC BY-NC-SA 4.0)이다.
+- 재현: `python -m eval.spotlight_peak && python -m eval.spotlight_zones && python scripts/make_figure1.py`
 '''
 
 
@@ -205,8 +312,10 @@ def main():
     set_font()
     df = pd.read_csv(ROOT / 'results/figure1_images.csv')
     s = pd.read_csv(ROOT / 'results/figure1_summary.csv')
+    z = pd.read_csv(ROOT / 'results/figure1_zones_summary.csv')
+    zi = pd.read_csv(ROOT / 'results/figure1_zones_images.csv')
     ex = figure(df, s, args)
-    (ROOT / 'results/figure1.md').write_text(markdown(s, df, ex))
+    (ROOT / 'results/figure1.md').write_text(markdown(s, df, ex, z, zi))
     print('wrote results/figure1.pdf, .png, .md')
 
 

@@ -70,6 +70,53 @@ pip install -r requirements-lock.txt
 
 데이터셋, 가중치, 메모리 뱅크(`superadd/models/*.npz`, 범주당 2 GB)는 `.gitignore`로 제외되어 있다.
 
+## 재현
+
+### 표만 다시 만들기 (GPU, 데이터셋, 가중치 필요 없음)
+
+이미지 점수와 픽셀 집계 csv가 `results/`에 들어 있어서, clone한 뒤 아래만 실행하면 된다. numpy, pandas, scipy만 쓴다.
+
+```bash
+git clone https://github.com/bae-ho/ML_AI.git && cd ML_AI
+pip install numpy==2.4.4 pandas==3.0.2 scipy==1.17.1    # 위 conda 환경을 쓰면 생략
+sha256sum -c results/SHA256SUMS                          # 입력 csv, 환경, 설정 파일 확인
+python -m eval.baseline_table                            # → results/baseline_table.csv / .md
+git diff --stat results/                                 # 아무것도 나오지 않으면 커밋된 표와 같다
+```
+
+같은 방법으로 다시 만들 수 있는 표: `eval.same_category`, `eval.segf1_table`, `eval.compare`, `eval.verdict`, `eval.oracle_threshold`, `eval.oracle_null`, 그리고 `scripts/make_paper_numbers.py`(논문 수치 묶음 [results/paper_numbers.md](results/paper_numbers.md)).
+저장된 맵과 데이터셋이 필요한 것: `eval.image_scores`, `eval.pixel_counts`, `eval.pixel_auroc`, `eval.spotlight_peak`, `eval.spotlight_zones`, `scripts/make_figure1.py`.
+GPU가 필요한 것: 아래 기준선 재현, `scripts/extract_superadd.py`, 재학습, `scripts/measure_efficiency.py`.
+
+### 시드, 환경, 설정 파일
+
+| 항목 | 위치 / 값 |
+|---|---|
+| 평가 시드 | `20261208` (모든 부트스트랩, 순열 검정, 합성 조명의 기본값. 범주와 재표집 단위마다 `default_rng([시드, 단위, 범주 번호])`로 나눈다) |
+| 부트스트랩 횟수 | B = 2000 (픽셀 AUROC는 1000), 순열 1000 |
+| 학습 시드 | `np.random.seed(42)`, 범주마다 다시 설정 (원본 `train.py`), 합성 조명 증강은 `default_rng(0)` |
+| 환경 | [`environment.yml`](environment.yml) (conda, 실제 사용), [`requirements-lock.txt`](requirements-lock.txt) (pip) |
+| 기준선 설정 | [`configs/superadd_test_public_badonly.json`](configs/superadd_test_public_badonly.json) (논문 설정), [`..._withgood.json`](configs/superadd_test_public_withgood.json) (정상 포함) |
+| 방법 설정 | [`configs/superadd_spotlightaug.json`](configs/superadd_spotlightaug.json) (A v1), [`configs/superadd_globalaug.json`](configs/superadd_globalaug.json) (대조군 2), [`configs/c2_beta_baseline.json`](configs/c2_beta_baseline.json) (C-2 β) |
+| 설정 선택 | 환경변수 `SUPERADD_CONFIG` |
+| 체크섬 | [`results/SHA256SUMS`](results/SHA256SUMS): 주요 csv, 환경 파일, 설정 파일. 저장소 루트에서 `sha256sum -c results/SHA256SUMS` |
+
+`industrial` 패키지를 다른 SuperADD 폴더에서 이미 editable로 설치했다면 그쪽 코드가 실행된다. `pip list --editable`로 이 저장소의 `superadd/`를 가리키는지 확인하거나, `PYTHONPATH=superadd/utils:superadd/tracks/industrial/src`를 앞에 붙인다.
+
+### 추론 효율 ([results/efficiency.csv](results/efficiency.csv))
+
+RTX 4090 1장(GPU 1, 전력 제한 300 W), 배치 1, 범주마다 30장(워밍업 3장 제외). 시간 측정용 추론이며 정확도 수치는 바꾸지 않는다.
+
+| 해상도 (범주) | 지연 p50 / p95 (초/장) | 최대 GPU 메모리 할당 / 예약 (GiB) | 모델 로딩, 캐시 비움 / 있음 (초) | 메모리 뱅크 |
+|---|---:|---:|---:|---:|
+| 2448×2048 (rice) | 2.17 / 2.19 | 8.55 / 11.23 | 5.5 / 4.4 | 2.05 GB |
+| 2232×1024 (can) | 0.70 / 0.71 | 6.96 / 7.64 | 5.5 / 4.4 | 2.05 GB |
+
+```bash
+CUDA_DEVICE_ORDER=PCI_BUS_ID CUDA_VISIBLE_DEVICES=1 \
+SUPERADD_CONFIG=$PWD/configs/superadd_test_public_withgood.json python scripts/measure_efficiency.py --category rice
+```
+
 ## 기준선 재현
 
 ```bash
@@ -153,6 +200,15 @@ python scripts/lighting_nonuniformity.py superadd/data/mvtec_ad_2 results/lighti
 - SegF1은 픽셀을 풀링하므로 결함 면적이 큰 소수의 이미지가 값을 좌우한다(예: fabric regular에서는 한 이미지가 TP의 99%). 그래서 부트스트랩 CI가 넓고 비대칭이다.
 - 방법을 비교할 때는 같은 이미지에서 기준선과의 차이(Δ)로 판단한다.
 
+**같은 범주로 비교 (탐색 분석, [results/same_category.md](results/same_category.md), `python -m eval.same_category`).** 위 표에서 fruit_jelly는 shift_1만 있어 조건마다 범주 구성이 다르다. 모든 조명 조건이 있는 6개 범주(can, fabric, rice, sheet_metal, wallplugs, walnuts)와, 여기서 sheet_metal을 뺀 5개 범주로 다시 계산했다.
+
+| 비교 (ΔFPR@R95, %p) | 7개 범주 | 6개 범주 | 5개 범주 |
+|---|---:|---:|---:|
+| 국소 조명 − regular | +15.3 [+5.6, +28.3] | +14.6 [+4.9, +29.2] | +15.8 [+5.3, +32.9] |
+| 전역 노출 − regular | +5.7 [−4.4, +13.1] | +1.6 [−7.9, +9.4] | +1.9 [−9.5, +11.3] |
+
+범주를 맞춰도 국소 조명에서만 오탐지율이 오른다. 증가는 wallplugs(+30.0), rice(+19.0), can(+16.7), walnuts(+13.3)에서 크고 fabric은 0이다. 범주별 CI는 넓다. 6개 범주에서도 국소 조명 ΔFPR@R95가 −10%p에 이르는 방법은 없다.
+
 AUROC는 유지, FPR만 증가 → C 먼저
 
 - **모듈 A: 조명 증강 (파라메트릭 스포트라이트 증강).** 학습 시 국소 조명을 합성해 표현을 조명에 강하게 만드는 방법.
@@ -231,10 +287,13 @@ A v1과 전역 밝기 대조군 재학습은 8개 범주 모두 끝났다(2026-1
 
 **결과** ([results/figure1.md](results/figure1.md), [figure1.pdf](results/figure1.pdf)): 7개 범주 macro 관측 7.9% [2.4, 15.1], 무작위 기대 4.0%, 차이 +4.0%p [−1.5, +11.4]. 최댓값이 스포트라이트 영역에 몰린다는 근거는 없다. 7개 범주 167장 중 96장은 1.25배를 넘는 영역이 아예 없어, 이 정의로 답할 수 있는 범위도 좁다.
 
+보강 결과: 영역이 있는 71장(4개 범주 macro)에서 영역 안 15.7%(기대 8.3%), 경계 띠 4.5%(기대 4.9%), 그 밖 79.8%(기대 86.8%)로, 모두 기대와의 차이의 CI가 0을 포함한다. 반면 최댓값 위치 자체는 국소 조명에서 크게 옮겨 간다: regular 최댓값과의 거리 중앙값이 국소 조명 170 px, 전역 노출 11 px(차이 +159 px [+98, +229], 맵 픽셀).
+
 계산 후 조정한 것은 그림 예시 하나다. "영역 안" 조건을 만족하는 범주가 can뿐이어서 영역 안 1장(can), 밖 2장(walnuts, wallplugs)을 썼다. 영역 정의와 집계는 바꾸지 않았다.
 
 ```bash
 python -m eval.spotlight_peak      # 저장된 맵만 사용 → results/figure1_images.csv, figure1_summary.csv
+python -m eval.spotlight_zones     # 세 구역과 최댓값 거리 → results/figure1_zones_images.csv, figure1_zones_summary.csv
 python scripts/make_figure1.py     # → results/figure1.pdf, .png, .md
 ```
 

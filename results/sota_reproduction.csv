@@ -1,0 +1,37 @@
+method,image_set,category,pixel_auroc005,segf1,segf1_threshold,source
+SuperAD,good+bad,can,0.586059,0.001845,best F1 on test_public (oracle),SuperAD/results_dir/metrics_seed=0.json
+SuperAD,good+bad,fabric,0.682933,0.282143,best F1 on test_public (oracle),SuperAD/results_dir/metrics_seed=0.json
+SuperAD,good+bad,fruit_jelly,0.809294,0.482656,best F1 on test_public (oracle),SuperAD/results_dir/metrics_seed=0.json
+SuperAD,good+bad,rice,0.929171,0.684435,best F1 on test_public (oracle),SuperAD/results_dir/metrics_seed=0.json
+SuperAD,good+bad,sheet_metal,0.767963,0.401253,best F1 on test_public (oracle),SuperAD/results_dir/metrics_seed=0.json
+SuperAD,good+bad,vial,0.690440,0.358763,best F1 on test_public (oracle),SuperAD/results_dir/metrics_seed=0.json
+SuperAD,good+bad,wallplugs,0.778976,0.191853,best F1 on test_public (oracle),SuperAD/results_dir/metrics_seed=0.json
+SuperAD,good+bad,walnuts,0.892287,0.750495,best F1 on test_public (oracle),SuperAD/results_dir/metrics_seed=0.json
+SuperAD,good+bad,mean,0.767140,0.394180,best F1 on test_public (oracle),SuperAD/results_dir/metrics_seed=0.json
+RoBiS,good+bad,can,0.555927,0.002178,"method binarisation, no test labels",RoBiS/results_test_public.csv
+RoBiS,good+bad,fabric,0.659987,0.723365,"method binarisation, no test labels",RoBiS/results_test_public.csv
+RoBiS,good+bad,fruit_jelly,0.792022,0.570513,"method binarisation, no test labels",RoBiS/results_test_public.csv
+RoBiS,good+bad,rice,0.914407,0.681931,"method binarisation, no test labels",RoBiS/results_test_public.csv
+RoBiS,good+bad,sheet_metal,0.860533,0.546034,"method binarisation, no test labels",RoBiS/results_test_public.csv
+RoBiS,good+bad,vial,0.704481,0.365891,"method binarisation, no test labels",RoBiS/results_test_public.csv
+RoBiS,good+bad,wallplugs,0.611127,0.020689,"method binarisation, no test labels",RoBiS/results_test_public.csv
+RoBiS,good+bad,walnuts,0.873634,0.623621,"method binarisation, no test labels",RoBiS/results_test_public.csv
+RoBiS,good+bad,mean,0.746515,0.441778,"method binarisation, no test labels",RoBiS/results_test_public.csv
+SuperADD,bad only,can,0.516128,0.000000,"fixed, from train split",results/superadd_test_public_badonly.csv
+SuperADD,bad only,fabric,0.841986,0.937400,"fixed, from train split",results/superadd_test_public_badonly.csv
+SuperADD,bad only,fruit_jelly,0.811879,0.546758,"fixed, from train split",results/superadd_test_public_badonly.csv
+SuperADD,bad only,rice,0.961125,0.733134,"fixed, from train split",results/superadd_test_public_badonly.csv
+SuperADD,bad only,sheet_metal,0.931815,0.595429,"fixed, from train split",results/superadd_test_public_badonly.csv
+SuperADD,bad only,vial,0.825913,0.647683,"fixed, from train split",results/superadd_test_public_badonly.csv
+SuperADD,bad only,wallplugs,0.925328,0.791634,"fixed, from train split",results/superadd_test_public_badonly.csv
+SuperADD,bad only,walnuts,0.900321,0.756859,"fixed, from train split",results/superadd_test_public_badonly.csv
+SuperADD,bad only,mean,0.839312,0.626112,"fixed, from train split",results/superadd_test_public_badonly.csv
+SuperADD,good+bad,can,0.514424,0.000000,"fixed, from train split",results/superadd_test_public_withgood.csv
+SuperADD,good+bad,fabric,0.859559,0.937060,"fixed, from train split",results/superadd_test_public_withgood.csv
+SuperADD,good+bad,fruit_jelly,0.816734,0.546696,"fixed, from train split",results/superadd_test_public_withgood.csv
+SuperADD,good+bad,rice,0.961896,0.732832,"fixed, from train split",results/superadd_test_public_withgood.csv
+SuperADD,good+bad,sheet_metal,0.939863,0.595429,"fixed, from train split",results/superadd_test_public_withgood.csv
+SuperADD,good+bad,vial,0.840906,0.644873,"fixed, from train split",results/superadd_test_public_withgood.csv
+SuperADD,good+bad,wallplugs,0.920019,0.649605,"fixed, from train split",results/superadd_test_public_withgood.csv
+SuperADD,good+bad,walnuts,0.909184,0.750509,"fixed, from train split",results/superadd_test_public_withgood.csv
+SuperADD,good+bad,mean,0.845323,0.607126,"fixed, from train split",results/superadd_test_public_withgood.csv
