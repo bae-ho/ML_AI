@@ -297,6 +297,7 @@ A v1과 전역 밝기 대조군 재학습은 8개 범주 모두 끝났다(2026-1
 python -m eval.spotlight_peak      # 저장된 맵만 사용 → results/figure1_images.csv, figure1_summary.csv
 python -m eval.spotlight_zones     # 세 구역과 최댓값 거리 → results/figure1_zones_images.csv, figure1_zones_summary.csv
 python scripts/make_figure1.py     # → results/figure1.pdf, .png, .md
+python scripts/make_figure1_en.py  # 논문용 영어판 (5.5×3.3인치) → results/figure1_en.pdf, .png
 ```
 
 ## 시연 (`scripts/demo.py`)
